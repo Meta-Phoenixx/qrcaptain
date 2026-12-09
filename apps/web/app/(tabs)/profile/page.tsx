@@ -2,11 +2,15 @@
 
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
-import { useState } from "react";
+import { useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { MechanicConnectOnboarding } from "@/components/MechanicConnectOnboarding";
 
-export default function ProfilePage() {
+function ProfileContent() {
   const a = api as any;
   const me = useQuery(a.users.currentUser);
+  const searchParams = useSearchParams();
+  const connectSuccess = searchParams.get("connect") === "success";
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -126,6 +130,31 @@ export default function ProfilePage() {
           )}
         </div>
       </div>
+
+      {/* Mechanic: Stripe Connect section */}
+      {me?.role === "mechanic" && (
+        <div className="max-w-xl mx-auto px-4 mt-6 pb-8">
+          {connectSuccess && (
+            <div className="mb-4 bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-3">
+              <p className="text-sm text-green-300 font-medium">
+                Stripe account connected! You can now send invoices to clients.
+              </p>
+            </div>
+          )}
+          <h2 className="font-heading text-sm font-semibold text-gray-400 uppercase tracking-wide mb-3">
+            Payment Setup
+          </h2>
+          <MechanicConnectOnboarding />
+        </div>
+      )}
     </div>
+  );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense>
+      <ProfileContent />
+    </Suspense>
   );
 }
