@@ -8,6 +8,7 @@
   "dependencies": {
     "@convex-dev/auth": "^0.0.71",
     "@convex-dev/ratelimiter": "^0.1.7",
-    "convex": "^1.17.0"
+    "convex": "^1.17.0",
+    "stripe": "^17.4.0"
   }
 }

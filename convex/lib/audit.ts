@@ -52,7 +52,15 @@ export type AuditAction =
   | "admin.impersonation_ended"
   | "admin.user_role_changed"
   | "admin.password_reset_requested"
-  | "admin.user_deleted";
+  | "admin.user_deleted"
+  // Stripe plan actions
+  | "plan.created"
+  | "plan.updated"
+  | "plan.deleted"
+  // Stripe subscription actions
+  | "subscription.created"
+  | "subscription.cancelled"
+  | "subscription.plan_changed";
 
 interface AuditParams {
   action: AuditAction;

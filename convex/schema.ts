@@ -112,6 +112,21 @@ export default defineSchema({
 
     // Admin impersonation — set when an admin is viewing the app as another user
     impersonatingAs: v.optional(v.id("users")),
+
+    // ============ STRIPE CONNECT (mechanics only) ============
+    stripeConnect: v.optional(v.object({
+      accountId: v.string(),
+      status: v.union(
+        v.literal("pending"),
+        v.literal("active"),
+        v.literal("restricted"),
+        v.literal("rejected")
+      ),
+      chargesEnabled: v.boolean(),
+      payoutsEnabled: v.boolean(),
+      detailsSubmitted: v.boolean(),
+      connectedAt: v.number(),
+    })),
   })
     .index("by_email", ["email"])
     .index("by_role", ["role"])
@@ -595,9 +610,13 @@ export default defineSchema({
       v.literal("insurance_expiring"),       // Vessel insurance expires within 30 days
       v.literal("insurance_missing"),        // Vessel has no insurance on file
 
-      // Invoicing
-      v.literal("invoice_received"),         // Customer received a new invoice
-      v.literal("invoice_paid")              // Mechanic confirmed payment
+      // Stripe invoicing
+      v.literal("invoice_received"),         // Customer received a Stripe invoice
+      v.literal("invoice_paid"),             // Mechanic notified — invoice paid
+      v.literal("invoice_overdue"),          // Invoice past due date
+      v.literal("subscription_past_due"),    // Platform subscription payment failed
+      v.literal("subscription_cancelled"),   // Platform subscription cancelled
+      v.literal("stripe_connect_approved")   // Mechanic's Stripe Connect account approved
     ),
     title: v.string(),
     message: v.string(),
@@ -781,115 +800,102 @@ export default defineSchema({
     .index("by_created", ["createdAt"]),
 
   // ============================================
-  // INVOICES
+  // STRIPE — SUBSCRIPTION PLANS (admin-managed)
+  // ============================================
+  plans: defineTable({
+    name: v.string(),
+    description: v.string(),
+    features: v.array(v.string()),
+    limits: v.object({
+      maxVessels: v.union(v.number(), v.null()),
+      maxMechanics: v.union(v.number(), v.null()),
+      maxWorkOrders: v.union(v.number(), v.null()),
+      qrScansPerMonth: v.union(v.number(), v.null()),
+      storageGb: v.union(v.number(), v.null()),
+    }),
+    pricing: v.object({
+      monthly: v.number(),            // in cents
+      annual: v.number(),             // in cents
+    }),
+    stripeProductId: v.optional(v.string()),
+    stripeMonthlyPriceId: v.optional(v.string()),
+    stripeAnnualPriceId: v.optional(v.string()),
+    isActive: v.boolean(),
+    isDefault: v.boolean(),           // assigned to new users on sign-up
+    sortOrder: v.number(),
+    applicableRoles: v.array(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_active", ["isActive"])
+    .index("by_sort_order", ["sortOrder"])
+    .index("by_default", ["isDefault"]),
+
+  // ============================================
+  // STRIPE — USER SUBSCRIPTIONS
+  // ============================================
+  subscriptions: defineTable({
+    userId: v.id("users"),
+    planId: v.id("plans"),
+    status: v.union(
+      v.literal("active"),
+      v.literal("trialing"),
+      v.literal("past_due"),
+      v.literal("cancelled"),
+      v.literal("incomplete")
+    ),
+    interval: v.union(v.literal("monthly"), v.literal("annual")),
+    stripeCustomerId: v.string(),
+    stripeSubscriptionId: v.string(),
+    currentPeriodStart: v.number(),
+    currentPeriodEnd: v.number(),
+    cancelAtPeriodEnd: v.boolean(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_stripe_customer", ["stripeCustomerId"])
+    .index("by_stripe_subscription", ["stripeSubscriptionId"]),
+
+  // ============================================
+  // STRIPE — MECHANIC INVOICES (lightweight mirror)
   // ============================================
   invoices: defineTable({
-    // Core identifiers
-    invoiceNumber: v.string(),                    // e.g. "INV-2026-00042" — unique, sequential per mechanic
-    workOrderId: v.id("workOrders"),
-    vesselId: v.id("vessels"),
-    mechanicId: v.id("users"),                    // Issuing mechanic
-    customerId: v.id("users"),                    // Owner or fleet_manager receiving the invoice
-
-    // Lifecycle status
-    status: v.union(
-      v.literal("draft"),                         // Being built, not yet sent
-      v.literal("sent"),                          // Sent to customer
-      v.literal("viewed"),                        // Customer has opened it
-      v.literal("paid"),                          // Marked as paid
-      v.literal("overdue"),                       // Past due date, unpaid
-      v.literal("void")                           // Cancelled
+    mechanicId: v.id("users"),
+    clientId: v.optional(v.id("users")),
+    clientEmail: v.string(),
+    workOrderId: v.optional(v.id("workOrders")),
+    stripeInvoiceId: v.string(),
+    stripeStatus: v.union(
+      v.literal("draft"),
+      v.literal("open"),
+      v.literal("paid"),
+      v.literal("void"),
+      v.literal("uncollectible")
     ),
-
-    // Dates
-    issuedAt: v.optional(v.number()),             // When sent to customer
-    dueAt: v.optional(v.number()),                // Payment due date
-    paidAt: v.optional(v.number()),               // When marked paid
-    viewedAt: v.optional(v.number()),
-
-    // Payment tracking (no payment processing in-app — just recording)
-    paymentMethod: v.optional(v.string()),        // "check", "cash", "Zelle", "wire", etc.
-    paymentReference: v.optional(v.string()),     // Check number, transfer reference, etc.
-    paymentNotes: v.optional(v.string()),
-
-    // Line-item subtotals (mirrored from line items for quick display)
-    subtotalParts: v.number(),                    // Sum of all parts line items
-    subtotalLabor: v.number(),                    // Sum of standard repair labor
-    subtotalFabrication: v.number(),              // Sum of fabrication labor (may be taxed differently)
-    subtotalDiagnostic: v.number(),               // Diagnostic / sea trial / travel fees
-    subtotalDiscount: v.number(),                 // Discount applied (positive = reduces total)
-    subtotalNonTaxable: v.number(),               // Any explicitly non-taxable items
-
-    // Tax block
-    taxState: v.string(),                         // 2-letter state code where service performed
-    taxRate: v.number(),                          // Combined state+local rate actually applied (e.g. 0.07)
-    taxableAmount: v.number(),                    // Amount on which tax is calculated
-    taxAmount: v.number(),                        // Calculated tax dollar amount
-
-    // Tax exemption (sourced from customer's profile or affidavit on file)
-    customerTaxExempt: v.boolean(),
-    exemptionCertNumber: v.optional(v.string()),
-    exemptionType: v.optional(v.string()),        // "nonprofit", "interstate_commerce", "out_of_state_vessel", "commercial_fishing", "resale", "other"
-    exemptionAffidavitOnFile: v.optional(v.boolean()),
-
-    // Totals
-    total: v.number(),                            // subtotals + tax - discount
-    amountPaid: v.number(),                       // Running total of payments recorded
-    balance: v.number(),                          // total - amountPaid
-
-    // Notes and terms
-    notes: v.optional(v.string()),                // Mechanic's notes on the invoice
-    paymentTerms: v.optional(v.string()),         // "Net 30", "Due on receipt", etc.
-    warrantyTerms: v.optional(v.string()),
-
-    // Mechanic's business snapshot at time of invoice (for immutable record)
-    mechanicBusinessName: v.optional(v.string()),
-    mechanicBusinessAddress: v.optional(v.string()),
-    mechanicPhone: v.optional(v.string()),
-    mechanicEmail: v.optional(v.string()),
-    mechanicDealerRegNumber: v.optional(v.string()), // FL DOR / state dealer registration
-    mechanicLicenseNumber: v.optional(v.string()),
-
-    // Vessel snapshot at time of invoice
-    vesselHIN: v.optional(v.string()),             // Hull Identification Number
-    vesselDocNumber: v.optional(v.string()),       // USCG doc # or state reg #
-    vesselSnapshot: v.optional(v.string()),        // JSON: name, make, model, year, type
-
+    hostedInvoiceUrl: v.string(),
+    pdfUrl: v.string(),
+    amountDue: v.number(),            // in cents
+    amountPaid: v.number(),           // in cents
+    dueDate: v.optional(v.number()),
     createdAt: v.number(),
     updatedAt: v.number(),
   })
     .index("by_mechanic", ["mechanicId"])
-    .index("by_customer", ["customerId"])
+    .index("by_client", ["clientId"])
+    .index("by_client_email", ["clientEmail"])
     .index("by_work_order", ["workOrderId"])
-    .index("by_mechanic_status", ["mechanicId", "status"])
-    .index("by_invoice_number", ["invoiceNumber"]),
+    .index("by_stripe_invoice", ["stripeInvoiceId"]),
 
-  // Individual line items for an invoice (parts and labor, each as a row)
-  invoiceLineItems: defineTable({
-    invoiceId: v.id("invoices"),
-    workOrderId: v.id("workOrders"),              // For traceability
-
-    lineType: v.union(
-      v.literal("part"),
-      v.literal("labor_repair"),
-      v.literal("labor_fabrication"),
-      v.literal("diagnostic"),
-      v.literal("sea_trial"),
-      v.literal("travel"),
-      v.literal("discount"),
-      v.literal("other")
-    ),
-
-    description: v.string(),
-    partNumber: v.optional(v.string()),
-    quantity: v.number(),
-    unitPrice: v.number(),
-    total: v.number(),                             // quantity * unitPrice
-
-    isTaxable: v.boolean(),                        // Per-line taxability flag
-    sortOrder: v.number(),                         // Display order on invoice
+  // ============================================
+  // STRIPE — WEBHOOK IDEMPOTENCY LOG
+  // ============================================
+  stripeEvents: defineTable({
+    stripeEventId: v.string(),
+    type: v.string(),
+    processedAt: v.number(),
   })
-    .index("by_invoice", ["invoiceId"]),
+    .index("by_event_id", ["stripeEventId"]),
 
   // ============================================
   // VESSEL DOCUMENTS

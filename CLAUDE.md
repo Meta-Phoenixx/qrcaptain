@@ -6,6 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 QR Captain is a vessel maintenance tracking platform for boat owners and marine mechanics. Users scan QR codes on boats to access service history and document maintenance work with photos, parts, and warranty info.
 
+**Current Phase: Pre-Launch Hardening + Stripe Integration**
+Target: Production launch in ~1 week. Active work streams:
+1. **Stripe Integration** — full plan in `planning/stripe-integration-plan.md`. Two tracks: (A) platform subscription tiers via Stripe Billing, (B) mechanic invoicing via Stripe Connect Express. The old custom invoice module (`convex/invoices.ts`) is being removed and replaced.
+2. **Onboarding Flows** — per-role guided wizards (owner, mechanic, fleet manager), restartable from Profile.
+3. **Help/Knowledge Guide** — searchable, role-aware knowledge base built on the existing help page.
+4. **Test Suite Rebuild** — 254/256 existing tests are mocks; rebuilding with real Convex integration tests.
+
+**Key planning docs:**
+- `planning/stripe-integration-plan.md` — Stripe architecture, data model, sprint breakdown
+- `planning/EXECUTIVE_SUMMARY.md` — project-wide status and roadmap
+- `planning/QR-App-Audit.md` — security audit findings ledger (H-01 through H-05 all resolved)
+
 ## Architecture Framework
 
 The active architecture standard lives at:
