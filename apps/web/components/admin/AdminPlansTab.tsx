@@ -56,12 +56,13 @@ export function AdminPlansTab({ mode }: { mode: string }) {
   const { mode: themeMode } = useTheme();
   const dark = (mode ?? themeMode) === "dark";
 
-  const plans = useQuery(api.plans.listPlans, { includeInactive: true }) ?? [];
-  const createPlan = useAction(api.plans.createPlan);
-  const updatePlan = useAction(api.plans.updatePlan);
-  const toggleActive = useMutation(api.plans.togglePlanActive);
-  const updateSortOrders = useMutation(api.plans.updatePlanSortOrders);
-  const reassignAndDelete = useMutation(api.plans.reassignAndDeletePlan);
+  const a = api as any;
+  const plans = useQuery(a.plans.listPlans, { includeInactive: true }) ?? [];
+  const createPlan = useAction(a.plans.createPlan);
+  const updatePlan = useAction(a.plans.updatePlan);
+  const toggleActive = useMutation(a.plans.togglePlanActive);
+  const updateSortOrders = useMutation(a.plans.updatePlanSortOrders);
+  const reassignAndDelete = useMutation(a.plans.reassignAndDeletePlan);
 
   const [showForm, setShowForm] = useState(false);
   const [editingPlan, setEditingPlan] = useState<Plan | null>(null);
@@ -417,7 +418,7 @@ export function AdminPlansTab({ mode }: { mode: string }) {
                 onChange={e => setDeleteConfirm(d => d ? { ...d, reassignTo: e.target.value as Id<"plans"> } : null)}
               >
                 <option value="">Select a plan...</option>
-                {plans.filter(p => p._id !== deleteConfirm.plan._id).map(p => (
+                {plans.filter((p: Plan) => p._id !== deleteConfirm.plan._id).map((p: Plan) => (
                   <option key={p._id} value={p._id}>{p.name}</option>
                 ))}
               </select>

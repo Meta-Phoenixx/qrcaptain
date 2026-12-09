@@ -108,13 +108,19 @@ export default function ProfilePage() {
                 <p className="text-xs font-semibold text-white/40 uppercase tracking-wider mb-1">Role</p>
                 <p className="text-sm text-white capitalize">{me?.role || "—"}</p>
               </div>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <button
                   onClick={startEdit}
                   className="px-5 py-2 rounded-xl bg-captain-500/15 hover:bg-captain-500/25 border border-captain-500/20 text-captain-300 text-sm font-semibold transition-colors"
                 >
                   Edit Profile
                 </button>
+                <a
+                  href="/profile/billing"
+                  className="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm font-semibold transition-colors"
+                >
+                  Billing &amp; Subscription
+                </a>
               </div>
             </>
           )}

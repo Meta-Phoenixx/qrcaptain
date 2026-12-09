@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { query, mutation, internalMutation } from "./_generated/server";
+import { query, mutation, internalMutation, internalQuery } from "./_generated/server";
 import { getAuthenticatedUser, requireAuth, requireRole, requireAdmin } from "./lib/auth";
 import { logAudit, AuditAction } from "./lib/audit";
 import { Errors } from "./lib/errors";
@@ -717,5 +717,12 @@ export const resetAllOnboarding = internalMutation({
       }
     }
     return { reset: count };
+  },
+});
+
+export const getUserById = internalQuery({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    return ctx.db.get(userId);
   },
 });
