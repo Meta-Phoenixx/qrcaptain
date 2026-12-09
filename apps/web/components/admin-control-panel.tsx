@@ -5,6 +5,7 @@ import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { GlassCard, GlassButton, GlassBadge, GlassInput, GlassSelect } from "./ui/glass";
 import { useTheme } from "./providers/theme-provider";
+import { AdminPlansTab } from "./admin/AdminPlansTab";
 import {
   Settings,
   Users,
@@ -27,6 +28,7 @@ import {
   Trash2,
   ArrowLeft,
   Layers,
+  CreditCard,
 } from "lucide-react";
 import { AnnouncementManager } from "./announcement-manager";
 import { useRouter } from "next/navigation";
@@ -84,10 +86,10 @@ const CATEGORY_INFO: Record<SettingCategory, { label: string; icon: React.ReactN
   },
 };
 
-export function AdminControlPanel({ initialTab }: { initialTab?: "overview" | "settings" | "announcements" | "donations" | "waitlist" | "raffle" | "audit" | "fleets" | "users" }) {
+export function AdminControlPanel({ initialTab }: { initialTab?: "overview" | "settings" | "announcements" | "donations" | "waitlist" | "raffle" | "audit" | "fleets" | "users" | "plans" }) {
   const router = useRouter();
   const { mode } = useTheme();
-  const [activeTab, setActiveTab] = useState<"overview" | "settings" | "announcements" | "donations" | "waitlist" | "raffle" | "audit" | "fleets" | "users">(initialTab ?? "overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "settings" | "announcements" | "donations" | "waitlist" | "raffle" | "audit" | "fleets" | "users" | "plans">(initialTab ?? "overview");
   const [activeCategory, setActiveCategory] = useState<SettingCategory>("notifications");
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [editValue, setEditValue] = useState<string>("");
@@ -247,6 +249,7 @@ export function AdminControlPanel({ initialTab }: { initialTab?: "overview" | "s
     { id: "audit" as const, label: "Audit Log", icon: ShieldCheck },
     { id: "fleets" as const, label: "Fleets", icon: Layers },
     { id: "users" as const, label: "Users", icon: Users },
+    { id: "plans" as const, label: "Plans & Pricing", icon: CreditCard },
   ];
 
   return (
@@ -890,6 +893,8 @@ export function AdminControlPanel({ initialTab }: { initialTab?: "overview" | "s
         )}
 
         {activeTab === "users" && <UsersTab mode={mode} />}
+
+        {activeTab === "plans" && <AdminPlansTab mode={mode} />}
       </div>
     </div>
   );

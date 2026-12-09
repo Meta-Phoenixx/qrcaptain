@@ -1,6 +1,6 @@
 # QR Captain - Executive Summary
-**Project Status: Beta Launch Ready (Q2 2026)**  
-**Last Updated: April 21, 2026**
+**Project Status: Pre-Launch — Active Development**
+**Last Updated: December 9, 2026**
 
 ---
 
@@ -327,28 +327,76 @@ Platform is feature-complete for Q2 2026 beta launch.
 
 ---
 
+---
+
+## 11b. Stripe Integration Plan (December 2026)
+
+The custom invoice module is being removed and replaced entirely by Stripe. Full architecture detail: `planning/stripe-integration-plan.md`.
+
+### Two tracks running in parallel
+
+**Track A — Platform Subscriptions (Stripe Billing)**
+QR Captain's own subscription tiers (Free / Pro / Enterprise or equivalent) are powered by Stripe Billing. Tier names, prices, feature lists, and limits are **not hard-coded** — they are managed dynamically by an admin via a new `/admin/plans` dashboard. Creating or editing a tier in that dashboard automatically creates/updates the corresponding Stripe Product and Prices. This means the client can define, rename, reprice, and restructure tiers at any time without a code deployment.
+
+| Component | Description |
+|---|---|
+| `plans` Convex table | Source of truth for tier definitions; synced to Stripe on save |
+| `subscriptions` Convex table | Per-user subscription state; synced from Stripe webhooks |
+| Stripe Checkout | Hosted payment flow for new subscriptions |
+| Stripe Billing Portal | Self-serve billing management (update card, cancel, view receipts) |
+| Feature gating | `requirePlan()` helper enforced at the Convex function level |
+
+**Track B — Mechanic Invoicing (Stripe Connect Express)**
+Mechanics connect their own Stripe accounts via OAuth. They create invoices directly from completed work orders; Stripe sends the invoice and collects payment. QR Captain surfaces invoice status in-app for both the mechanic and the client.
+
+| Component | Description |
+|---|---|
+| Stripe Connect Express | Each mechanic gets their own Stripe sub-account |
+| `invoices` Convex table | Lightweight mirror of Stripe invoice state (IDs + status only) |
+| Mechanic invoice flow | Create from work order → preview → send → Stripe emails client |
+| Client invoice view | Owner/fleet manager sees invoice status and "View & Pay" link in dashboard |
+
+### Open client decisions needed
+- Tier names, feature lists, and prices (admin UI can be built first; pricing page waits)
+- Platform fee model for mechanic invoices: commission per invoice vs. flat subscription?
+- Free tier: does it exist, and what are its limits?
+
+### Implementation sprints
+1. Foundation: schema + admin plan management UI ← **in progress**
+2. Platform subscriptions: checkout, webhooks, feature gating, billing portal
+3. Stripe Connect: mechanic onboarding, invoice creation, client view
+4. Remove old invoice module
+5. Tests + hardening
+
+---
+
 ## 12. Client Action Items
 
 ### Required for Launch
-1. ✅ Confirm countdown timer target date (June 11, 2026)
+1. ✅ Confirm countdown timer target date
 2. ✅ Review and approve landing page messaging
 3. ✅ Confirm donation page 90/10 split and VIP incentive
 4. ✅ Admin email access (admin@meta-phoenix.io)
 5. ✅ Domain DNS/email verification (complete)
+6. ✅ Security audit complete (H-01 through H-05 all resolved and deployed)
+7. ⏳ **Confirm subscription tier names, feature lists, and prices** — needed for pricing page (admin UI unblocked without this)
+8. ⏳ **Confirm platform fee model** — commission per mechanic invoice vs. flat subscription fee?
+9. ⏳ **Confirm free tier** — does one exist, and what are its limits?
 
 ### Recommended Before Beta
 1. Define beta user cohort (how many? which mechanics?)
-2. Create onboarding/training materials
-3. Plan community launch event (tie to countdown timer)
-4. Establish support/feedback channel
-5. Review app store submission requirements
+2. Onboarding flows complete (in development)
+3. Plan community launch event
+4. Establish support/feedback channel (help guide in development)
+5. Review app store submission requirements for mobile
 
 ### Strategic Decisions
-1. **Mobile Strategy:** Release web first, mobile in app stores after Q2?
-2. **Beta Incentives:** Offer free/discounted premium features to beta users?
+1. **Mobile Strategy:** Release web first, mobile in app stores after launch?
+2. **Beta Incentives:** Offer free/discounted premium tier to beta users?
 3. **Expansion:** Plan for boat types beyond saltwater fishing (powerboats, sailboats, etc.)?
 4. **Partner Growth:** Walden Marine as primary launch partner, others to follow?
 5. **Geographic Focus:** Launch region-specific first or nationwide?
+6. **Annual Billing:** Offer annual discount at launch or monthly-only first?
 
 ---
 
