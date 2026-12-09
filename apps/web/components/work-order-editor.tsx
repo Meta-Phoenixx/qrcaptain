@@ -8,7 +8,7 @@ import { GlassCard, GlassButton, GlassBadge, GlassInput, GlassSelect, GlassModal
 import { useTheme } from "./providers/theme-provider";
 import { PartsEntry } from "./parts-entry";
 import { MessageCircle, Send } from "lucide-react";
-import { InvoiceBuilder } from "./invoice-builder";
+import { useRouter } from "next/navigation";
 
 interface WorkOrderEditorProps {
   workOrderId: Id<"workOrders">;
@@ -53,7 +53,7 @@ export function WorkOrderEditor({ workOrderId, onClose, onCompleted, initialTab 
   const [isCancelling, setIsCancelling] = useState(false);
   const [showCompleteConfirm, setShowCompleteConfirm] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-  const [showInvoiceBuilder, setShowInvoiceBuilder] = useState(false);
+  const router = useRouter();
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [photoCaption, setPhotoCaption] = useState("");
   const [photoType, setPhotoType] = useState<PhotoType>("during");
@@ -1067,7 +1067,7 @@ export function WorkOrderEditor({ workOrderId, onClose, onCompleted, initialTab 
             <div className="flex items-center justify-between gap-3">
               {workOrder.status === "completed" && currentUser?.role === "mechanic" && (
                 <button
-                  onClick={() => setShowInvoiceBuilder(true)}
+                  onClick={() => { onClose(); router.push(`/my-work-orders/${workOrderId}/invoice`); }}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-captain-500/15 hover:bg-captain-500/25 border border-captain-500/30 text-captain-300 text-sm font-medium transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1088,13 +1088,6 @@ export function WorkOrderEditor({ workOrderId, onClose, onCompleted, initialTab 
               </button>
             </div>
           </div>
-        )}
-
-        {showInvoiceBuilder && (
-          <InvoiceBuilder
-            workOrderId={workOrderId}
-            onClose={() => setShowInvoiceBuilder(false)}
-          />
         )}
 
         {/* Complete Confirmation Modal */}
