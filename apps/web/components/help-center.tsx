@@ -42,6 +42,16 @@ const MECHANIC_CATEGORY_LABELS: Record<string, string> = {
   troubleshooting: "Troubleshooting",
 };
 
+const FLEET_CATEGORY_LABELS: Record<string, string> = {
+  getting_started: "Getting Started",
+  vessels: "Vessels & Health",
+  mechanics: "Mechanics",
+  work_orders: "Work Orders",
+  equipment: "Maintenance & Reports",
+  billing: "Invoices & Billing",
+  troubleshooting: "Troubleshooting",
+};
+
 const CATEGORY_ICONS: Record<string, JSX.Element> = {
   getting_started: (
     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,7 +95,7 @@ const CATEGORY_ICONS: Record<string, JSX.Element> = {
 // TYPES
 // ============================================
 
-type Book = "owner" | "mechanic";
+type Book = "owner" | "mechanic" | "fleet_manager";
 
 interface GuideListItem {
   _id: Id<"helpGuides">;
@@ -325,7 +335,7 @@ export function HelpCenter() {
 
   // State
   const [activeBook, setActiveBook] = useState<Book>(
-    userRole === "mechanic" ? "mechanic" : "owner"
+    userRole === "mechanic" ? "mechanic" : userRole === "fleet_manager" ? "fleet_manager" : "owner"
   );
   const [selectedGuideId, setSelectedGuideId] = useState<Id<"helpGuides"> | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -347,6 +357,8 @@ export function HelpCenter() {
   useEffect(() => {
     if (userRole === "mechanic") {
       setActiveBook("mechanic");
+    } else if (userRole === "fleet_manager") {
+      setActiveBook("fleet_manager");
     } else if (userRole === "owner") {
       setActiveBook("owner");
     }
@@ -396,7 +408,10 @@ export function HelpCenter() {
   const prevGuide = currentIndex > 0 ? orderedGuides[currentIndex - 1] : null;
   const nextGuide = currentIndex < orderedGuides.length - 1 ? orderedGuides[currentIndex + 1] : null;
 
-  const categoryLabels = activeBook === "mechanic" ? MECHANIC_CATEGORY_LABELS : CATEGORY_LABELS;
+  const categoryLabels =
+    activeBook === "mechanic" ? MECHANIC_CATEGORY_LABELS :
+    activeBook === "fleet_manager" ? FLEET_CATEGORY_LABELS :
+    CATEGORY_LABELS;
 
   // Find current guide's category for breadcrumb
   const currentGuideInfo = orderedGuides.find((g) => g._id === selectedGuideId);
@@ -514,6 +529,25 @@ export function HelpCenter() {
                 Mechanic&apos;s Guide
               </span>
             </button>
+            <button
+              onClick={() => setActiveBook("fleet_manager")}
+              className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
+                activeBook === "fleet_manager"
+                  ? mode === "dark"
+                    ? "border-violet-500 text-violet-400"
+                    : "border-violet-600 text-violet-700"
+                  : mode === "dark"
+                    ? "border-transparent text-gray-500 hover:text-gray-300"
+                    : "border-transparent text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                Fleet Manager&apos;s Guide
+              </span>
+            </button>
           </div>
         </div>
       </header>
@@ -614,7 +648,7 @@ export function HelpCenter() {
               <nav className="mb-4">
                 <ol className="flex items-center gap-1.5 text-xs">
                   <li className={mode === "dark" ? "text-gray-500" : "text-gray-400"}>
-                    {activeBook === "owner" ? "Owner's Guide" : "Mechanic's Guide"}
+                    {activeBook === "owner" ? "Owner's Guide" : activeBook === "mechanic" ? "Mechanic's Guide" : "Fleet Manager's Guide"}
                   </li>
                   <li className={mode === "dark" ? "text-gray-600" : "text-gray-300"}>
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

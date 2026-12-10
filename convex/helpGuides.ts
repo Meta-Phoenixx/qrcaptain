@@ -24,7 +24,8 @@ const targetRoleValidator = v.union(
 // Book validator
 const bookValidator = v.union(
   v.literal("owner"),
-  v.literal("mechanic")
+  v.literal("mechanic"),
+  v.literal("fleet_manager")
 );
 
 // Category display names
@@ -1722,6 +1723,366 @@ You're all set with the basics! Explore the other chapters to learn about Availa
         book: "mechanic",
         sortOrder: 162,
         isPlaceholder: true,
+      },
+
+      // ============================================================
+      // FLEET MANAGER'S GUIDE
+      // ============================================================
+
+      // Chapter 1: Getting Started
+      {
+        title: "Welcome to QR Captain — Fleet Managers",
+        summary: "An introduction to fleet management on QR Captain: what the platform does, how the Command Center works, and what to set up first.",
+        content: `# Welcome to QR Captain — Fleet Managers
+
+QR Captain gives fleet managers a single command center to track service status, authorize mechanics, and manage work orders across every vessel in your fleet.
+
+## What you can do
+- **Multi-fleet management** — create and manage multiple named fleets, each with its own vessel roster
+- **Fleet Health Score** — a live donut chart that scores your entire fleet's service status (green = current, yellow = due soon, red = overdue)
+- **Authorize mechanics** — grant specific mechanics access to your fleet's vessels
+- **Manage work orders** — submit service requests, review quotes, and track job progress fleet-wide
+- **Documents & Reports** — maintain registration, insurance, and captain trip reports in one place
+
+## First steps
+1. Complete the setup wizard — add your company info, logo, and tax details
+2. Create your first fleet from the Command Center
+3. Add your vessels to the fleet
+4. Authorize a mechanic to service your fleet
+
+Your first login takes you through a guided setup wizard. You can restart it anytime from your Profile page.`,
+        category: "getting_started",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 200,
+        isPlaceholder: false,
+      },
+      {
+        title: "Setting Up Your Business Profile",
+        summary: "How to complete your company profile, upload a logo, and configure tax exemption details.",
+        content: `# Setting Up Your Business Profile
+
+Your business profile is attached to every fleet you create. Complete it in the setup wizard or from Profile → Business Settings.
+
+## Required fields
+- **Company name** — appears on fleet listings and work order correspondence
+- **Business address** — used for mechanic invoices and billing
+- **Contact phone** — optional but recommended for mechanics to reach you
+
+## Optional fields
+- **Company logo** — upload a PNG or JPG (displayed on your fleet dashboard)
+- **Tax-exempt status** — if your organization is tax-exempt, provide your exemption certificate number, effective date, expiration date, and category
+
+## Updating your profile
+Go to **Profile → Edit Profile** at any time. Changes take effect immediately on all fleets.`,
+        category: "getting_started",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 201,
+        isPlaceholder: false,
+      },
+      {
+        title: "Creating Your First Fleet",
+        summary: "Step-by-step guide to creating a fleet, naming it, and setting a fleet type.",
+        content: `# Creating Your First Fleet
+
+Fleets are the top-level container for your vessels. Each fleet has its own vessel roster, mechanic authorizations, and health score.
+
+## Steps
+1. Go to **Command Center** (the \`/fleet\` route)
+2. Click **+ Create Fleet**
+3. Enter a fleet name (e.g., "Marina Del Rey Charter Fleet")
+4. Select a fleet type: *Commercial*, *Charter*, *Private*, or *Government*
+5. Optionally add a description
+6. Click **Create**
+
+## Managing multiple fleets
+Use the fleet selector at the top of the Command Center to switch between fleets. Each fleet shows its own health score and vessel list.
+
+## Renaming or deleting a fleet
+Open **Fleet Settings** (gear icon on the fleet header) → **Info** tab to rename. The **Danger** tab has the delete option — this permanently removes the fleet and all its vessel assignments (the vessels themselves are not deleted).`,
+        category: "getting_started",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 202,
+        isPlaceholder: false,
+      },
+
+      // Chapter 2: Vessels
+      {
+        title: "Adding Vessels to a Fleet",
+        summary: "How to add existing vessels or create new vessels and attach them to a fleet.",
+        content: `# Adding Vessels to a Fleet
+
+## From the Command Center
+1. Select the fleet you want to add to
+2. Click **+ Add Vessel** in the fleet vessel table
+3. Choose **Add existing vessel** (if already in the system) or **Create new vessel**
+4. If creating new: enter the vessel name, type, make, model, year, registration number, and hull ID
+5. Click **Add to Fleet**
+
+## From the Vessels page
+The **Vessels** page (\`/vessels\`) shows all vessels across all your fleets. Use the **+ Add Vessel** button at the top right.
+
+## Vessel details you should complete
+- Upload a vessel photo (makes the fleet dashboard much cleaner)
+- Add equipment items so the maintenance tracker can predict service dates
+- Upload registration and insurance documents
+
+Each vessel gets a unique QR code that mechanics scan on-site to access service history.`,
+        category: "vessels",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 210,
+        isPlaceholder: false,
+      },
+      {
+        title: "Understanding the Fleet Health Score",
+        summary: "What the donut score means, how it's calculated, and how to improve it.",
+        content: `# Understanding the Fleet Health Score
+
+The Fleet Health Score is the donut chart on your Command Center dashboard. It reflects the service status of every vessel in the selected fleet.
+
+## How it's calculated
+Each vessel has a service status per equipment item:
+- **Current (green)** — all service is up to date
+- **Due soon (yellow)** — a service interval is within 20% of its threshold
+- **Overdue (red)** — a service interval has exceeded its threshold
+
+The score is the percentage of vessels in the **Current** state.
+
+## KPI tiles
+Below the donut, four tiles show:
+- Total vessels in the fleet
+- Open work orders
+- Overdue service items
+- Authorized mechanics
+
+## Improving your score
+1. Add equipment items to each vessel (Profile → Vessel → Equipment)
+2. Log completed work orders so service dates reset
+3. Keep engine hours updated — the predictor uses hours + date
+
+A score of 100% means every vessel's service is current. A new fleet with no equipment configured will show 0% — add equipment to unlock predictions.`,
+        category: "vessels",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 211,
+        isPlaceholder: false,
+      },
+
+      // Chapter 3: Mechanics
+      {
+        title: "Authorizing Mechanics for Your Fleet",
+        summary: "How to grant mechanics access to your fleet's vessels, set a primary mechanic, and revoke access.",
+        content: `# Authorizing Mechanics for Your Fleet
+
+Mechanics don't automatically have access to your vessels. You must authorize them per fleet.
+
+## Steps
+1. Open the **Command Center** and select your fleet
+2. Click the **gear icon** to open Fleet Settings
+3. Go to the **Mechanics** tab
+4. Search for a mechanic by name or service area
+5. Click **Authorize** next to the mechanic you want to add
+
+## Primary mechanic
+You can mark one mechanic as the fleet's **primary mechanic**. They appear on the fleet dashboard with a direct messaging shortcut.
+
+## What authorized mechanics can do
+- View vessel details and service history for fleet vessels
+- Receive work order assignments on fleet vessels
+- Submit quotes for fleet service requests
+
+## Revoking access
+Return to Fleet Settings → Mechanics tab and click **Revoke** next to the mechanic's name. Active work orders assigned to them are not affected.`,
+        category: "mechanics",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 220,
+        isPlaceholder: false,
+      },
+      {
+        title: "Messaging Your Mechanics",
+        summary: "How to message assigned mechanics directly from the fleet dashboard.",
+        content: `# Messaging Your Mechanics
+
+You can message your primary mechanic directly from the Command Center without opening a specific work order.
+
+## Fleet-level messaging
+1. Go to the **Command Center**
+2. Find the **Assigned Mechanic** widget on the fleet dashboard
+3. Click the message icon next to the mechanic's name
+4. The full message thread opens in a side panel
+
+## Work-order messaging
+Every work order has a **Chat** tab where you can message the assigned mechanic about that specific job. Messages are scoped to the work order and visible to both parties.
+
+## Notifications
+You receive in-app alerts (and email if enabled) when a mechanic replies. Check the **Alerts** page for all unread messages.`,
+        category: "mechanics",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 221,
+        isPlaceholder: false,
+      },
+
+      // Chapter 4: Work Orders
+      {
+        title: "Requesting Service for a Fleet Vessel",
+        summary: "How to submit a work order for a vessel in your fleet.",
+        content: `# Requesting Service for a Fleet Vessel
+
+## From the Command Center
+1. Find the vessel in the fleet vessel table
+2. Click **Request Service** (the wrench icon)
+3. The work order request form opens pre-filled with the vessel
+4. Describe the issue or service needed
+5. Select the mechanic you want to assign (must be authorized for the fleet)
+6. Submit
+
+## From the Work Orders page
+Go to **Work Orders** (\`/work-orders\`) and click **+ New Work Order**. Select the vessel, describe the job, and assign a mechanic.
+
+## After submitting
+The mechanic is notified immediately. They review the vessel's service history and equipment manifest, then submit a quote. You'll receive an alert when the quote arrives.`,
+        category: "work_orders",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 230,
+        isPlaceholder: false,
+      },
+      {
+        title: "Reviewing and Accepting Mechanic Quotes",
+        summary: "How to read a quote, understand the line items, and accept or decline.",
+        content: `# Reviewing and Accepting Mechanic Quotes
+
+## Finding quotes
+Quotes appear in **Work Orders** with the status **Quoted**. You'll also receive an alert in the **Alerts** page.
+
+## Reading a quote
+A quote contains:
+- **Labor rate** — hourly rate × estimated hours
+- **Materials** — parts and consumables estimate
+- **Notes** — any conditions or caveats from the mechanic
+- **Total** — combined estimate (actual invoice may vary based on parts used)
+
+## Accepting
+Click **Accept Quote** to approve the work. The work order status changes to **In Progress** and the mechanic is notified.
+
+## Declining
+Click **Decline** to reject the quote. You can add a reason. This reopens the work order for a new quote from the same or different mechanic.`,
+        category: "work_orders",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 231,
+        isPlaceholder: false,
+      },
+
+      // Chapter 5: Maintenance & Reports
+      {
+        title: "Using the Maintenance Tracker",
+        summary: "How to read the fleet maintenance overview and understand overdue vs. current status.",
+        content: `# Using the Maintenance Tracker
+
+The **Maintenance** page (\`/maintenance\`) shows the service status of every vessel across your fleets.
+
+## Status indicators
+- 🔴 **Overdue** — a service item has exceeded its interval
+- 🟡 **Due Soon** — a service item is within 20% of its threshold
+- 🟢 **Current** — all service is up to date
+
+## Drilling into a vessel
+Click any vessel row to see the full service history with engine hours, parts used, and the date of each completed job.
+
+## Why a vessel shows Overdue
+Overdue status is calculated from the equipment manifest and completed work orders. If you've had work done but haven't logged it, the system won't know. Make sure mechanics mark work orders as **Complete** and log parts used so the predictor stays accurate.
+
+## Calendar view
+The **Calendar** (\`/calendar\`) shows predicted service dates for all fleet vessels in a monthly view alongside open work orders.`,
+        category: "equipment",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 240,
+        isPlaceholder: false,
+      },
+      {
+        title: "Reports & Distress Notices",
+        summary: "How to view captain trip reports, respond to distress notices, and close resolved incidents.",
+        content: `# Reports & Distress Notices
+
+The **Reports** page (\`/reports\`) is where captains and vessel operators file trip reports and distress notices.
+
+## Trip reports
+Trip reports are filed by captains after a voyage. They include departure/arrival times, vessel condition notes, and any incidents. As fleet manager, you can view all reports for your fleet's vessels.
+
+## Distress notices
+Distress notices are urgent reports filed when a vessel has an emergency or critical failure. When one comes in:
+1. You receive a high-priority alert in the **Alerts** page
+2. The notice appears at the top of the **Reports** page with a red badge
+3. Coordinate with the captain and mechanic to address the situation
+4. Click **Resolve & Close** once the situation is handled — this archives the notice
+
+## Exporting reports
+Reports can be exported as PDF from the detail view. This is useful for insurance claims and regulatory compliance.`,
+        category: "equipment",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 241,
+        isPlaceholder: false,
+      },
+
+      // Chapter 6: Invoices & Billing
+      {
+        title: "Managing Invoices for Fleet Services",
+        summary: "How fleet managers receive, review, and pay mechanic invoices for fleet work.",
+        content: `# Managing Invoices for Fleet Services
+
+When a mechanic completes a work order on a fleet vessel, they send an invoice via Stripe.
+
+## Finding invoices
+Go to **Invoices** (\`/invoices\`). All invoices for fleet vessels appear here with their status: *Open*, *Paid*, or *Void*.
+
+## Paying an invoice
+Click **View & Pay** on any open invoice. This opens the Stripe-hosted invoice page where you can pay by card. Payment confirmation is sent to both you and the mechanic.
+
+## Downloading invoices
+Click **Download PDF** on any invoice for record-keeping. All invoice history is kept permanently.
+
+## Your subscription
+Your QR Captain subscription is managed separately from mechanic invoices. Go to **Profile → Billing** to view your plan, renewal date, and billing portal access.`,
+        category: "billing",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 250,
+        isPlaceholder: false,
+      },
+
+      // Chapter 7: Troubleshooting
+      {
+        title: "Common Issues for Fleet Managers",
+        summary: "Fixes for the most common problems fleet managers encounter.",
+        content: `# Common Issues for Fleet Managers
+
+## Vessel not showing in a fleet
+Make sure you added the vessel to the fleet via **Command Center → + Add Vessel** or the **Vessels** page. A vessel can appear in the system but not be assigned to any fleet.
+
+## Mechanic can't see a vessel
+Mechanics must be **authorized** for the fleet before they can view or be assigned to its vessels. Go to Fleet Settings → Mechanics tab and authorize them.
+
+## Health score stuck at 0%
+Add equipment items to each vessel. The health predictor requires at least one equipment item with a service interval defined. Without equipment, the system has nothing to track.
+
+## Work order not appearing for mechanic
+Check that the work order was submitted with the mechanic assigned and the status is *Quote Requested* or later. If the mechanic is not authorized for the fleet, the assignment may have been blocked.
+
+## Fleet deletion is permanent
+Deleting a fleet removes the fleet and all vessel assignments. The vessels themselves remain in the system and can be assigned to another fleet. If you deleted a fleet by mistake, contact support — vessel data is preserved for 30 days.`,
+        category: "troubleshooting",
+        targetRoles: ["fleet_manager"],
+        book: "fleet_manager",
+        sortOrder: 260,
+        isPlaceholder: false,
       },
     ];
 }
