@@ -1,3 +1,4 @@
+"use node";
 import { v } from "convex/values";
 import { mutation, query, action } from "./_generated/server";
 import { requireAdmin, getAuthenticatedUser } from "./lib/auth";
