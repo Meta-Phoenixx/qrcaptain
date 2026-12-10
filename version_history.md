@@ -1,5 +1,17 @@
 # QR Captain — Version History
 
+## Sprint 8 — Test Coverage: Ratings, Access Requests, Mechanic Directory, Notifications (2026-12-10)
+
+### Added
+- **101 new Jest tests** across 4 files, all passing:
+  - `s08-ratings.test.ts` — dual rating system (validateRating, 30-day window, canOwnerRate, duplicate guard, calcMechanicAverages, canRateWorkOrder)
+  - `s08-access-requests.test.ts` — access request lifecycle (requestAccess role guard, duplicate/already-authorized guards, respondToRequest approved/denied paths, toggleMechanicAccess, revokeAllMechanicAccess)
+  - `s08-mechanic-directory.test.ts` — directory logic (getSuggestedAvailabilityStatus, updateMaxConcurrentJobs, searchMechanics filters, getFeaturedMechanics scoring, calcProfileCompletionScore, updateMechanicMetrics)
+  - `s08-notifications.test.ts` — notification CRUD (markAsRead, markAllAsRead, deleteNotification, clearReadNotifications, createNotification, sendOnboardingReminders, full type coverage)
+- All tests follow the `buildCtx`/mock-ctx pattern — no direct Convex runtime dependency
+
+---
+
 ## Sprint 7 — Help/Knowledge Guide Enhancement (2026-12-10)
 
 ### Added
