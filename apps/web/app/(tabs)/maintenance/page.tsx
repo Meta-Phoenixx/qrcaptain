@@ -8,6 +8,8 @@ import { AppSideNav } from "@/components/app-side-nav";
 import { VesselGroupPicker } from "@/components/vessel-group-picker";
 import { ServiceHistoryViewer } from "@/components/service-history-viewer";
 import { useAllAccessibleVessels } from "@/hooks/useAllAccessibleVessels";
+import { OwnerPhase6Tooltip } from "@/components/onboarding/phases/OwnerPhases";
+import { FleetPhase4Tooltip } from "@/components/onboarding/phases/FleetManagerPhases";
 
 const URGENCY: Record<string, { text: string; dot: string; label: string }> = {
   overdue:    { text: "text-red-400",    dot: "bg-red-400",    label: "Overdue"  },
@@ -34,7 +36,13 @@ export default function MaintenancePage() {
   const overdueCount   = (serviceStatus as any[]).filter((s: any) => s.isOverdue).length;
   const approachCount  = (serviceStatus as any[]).filter((s: any) => !s.isOverdue && s.isApproaching).length;
 
+  const user = useQuery((api as any).users.currentUser);
+  const isOwner = user?.role === "owner";
+  const isFleetManager = user?.role === "fleet_manager";
+
   return (
+    <OwnerPhase6Tooltip>
+    <FleetPhase4Tooltip>
     <div className="flex min-h-screen bg-[#0f1929]">
       <AppSideNav />
 
@@ -90,5 +98,7 @@ export default function MaintenancePage() {
         </div>
       </main>
     </div>
+    </FleetPhase4Tooltip>
+    </OwnerPhase6Tooltip>
   );
 }

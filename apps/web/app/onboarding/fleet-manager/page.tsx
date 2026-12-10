@@ -232,7 +232,11 @@ export default function FleetManagerOnboardingPage() {
       }
 
       localStorage.removeItem(DRAFT_KEY);
-      router.replace("/fleet");
+      // Mark phase 1 complete, then show completion screen
+      try {
+        await (api as any).users.completeOnboardingPhase({ phase: 1 });
+      } catch {}
+      router.replace("/onboarding/fleet-manager/complete");
     } catch (e: any) {
       setError(e?.message ?? "Something went wrong. Please try again.");
       setLoading(false);

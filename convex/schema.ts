@@ -53,6 +53,9 @@ export default defineSchema({
     onboardingCompletedAt: v.optional(v.number()),
     onboardingSkippedAt: v.optional(v.number()),  // Track if/when they skipped
     lastOnboardingReminder: v.optional(v.number()), // For reminder throttling
+    // Multi-phase onboarding tracking (Sprint 6)
+    onboardingPhase: v.optional(v.number()),          // Current phase (1-7 depending on role)
+    onboardingPhasesCompleted: v.optional(v.string()), // JSON array of completed phase numbers
     
     // ============ MECHANIC-SPECIFIC FIELDS ============
     

@@ -6,6 +6,8 @@ import { api } from "../../../../../convex/_generated/api";
 import { Id } from "../../../../../convex/_generated/dataModel";
 import { AppSideNav } from "@/components/app-side-nav";
 import { WorkOrderEditor } from "@/components/work-order-editor";
+import { MechanicPhase3Tooltip } from "@/components/onboarding/phases/MechanicPhases";
+import { FleetPhase5Tooltip } from "@/components/onboarding/phases/FleetManagerPhases";
 
 const STATUS_CONFIG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   quote_requested: { bg: "bg-amber-500/10",   text: "text-amber-400",   dot: "bg-amber-400",   label: "Quote Requested" },
@@ -53,6 +55,8 @@ export default function WorkOrdersPage() {
   ];
 
   return (
+    <MechanicPhase3Tooltip>
+    <FleetPhase5Tooltip>
     <div className="flex min-h-screen bg-[#0f1929]">
       <AppSideNav />
 
@@ -140,5 +144,7 @@ export default function WorkOrdersPage() {
         />
       )}
     </div>
+    </FleetPhase5Tooltip>
+    </MechanicPhase3Tooltip>
   );
 }
