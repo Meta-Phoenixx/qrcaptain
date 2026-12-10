@@ -11,6 +11,7 @@ interface PhaseTooltipProps {
   body: string | ReactNode;
   cta?: string;
   onCta?: () => void;
+  learnMoreHref?: string;
   phasesCompleted: number[];
   onDismiss?: () => void;
   position?: "top" | "bottom" | "left" | "right";
@@ -23,6 +24,7 @@ export function PhaseTooltip({
   body,
   cta,
   onCta,
+  learnMoreHref,
   phasesCompleted,
   onDismiss,
   children,
@@ -65,14 +67,25 @@ export function PhaseTooltip({
             <div className={`text-sm leading-relaxed ${isDark ? "text-gray-300" : "text-gray-600"}`}>
               {body}
             </div>
-            {cta && onCta && (
-              <button
-                onClick={() => { onCta(); dismiss(); }}
-                className="mt-3 px-4 py-1.5 rounded-lg bg-gradient-to-r from-captain-500 to-captain-700 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
-              >
-                {cta}
-              </button>
-            )}
+            <div className="mt-3 flex items-center gap-3 flex-wrap">
+              {cta && onCta && (
+                <button
+                  onClick={() => { onCta(); dismiss(); }}
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-captain-500 to-captain-700 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
+                >
+                  {cta}
+                </button>
+              )}
+              {learnMoreHref && (
+                <a
+                  href={learnMoreHref}
+                  onClick={dismiss}
+                  className={`text-sm font-medium underline-offset-2 hover:underline ${isDark ? "text-captain-400" : "text-captain-600"}`}
+                >
+                  Learn more →
+                </a>
+              )}
+            </div>
           </div>
           <button
             onClick={dismiss}

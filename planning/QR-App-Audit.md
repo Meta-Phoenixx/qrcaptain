@@ -1,3 +1,42 @@
+There is no favicon
+There seems to be 2 dashboards that feel like 2 different apps with no connection between them
+I would refrain from messages, offer a contact page instead. You often expect immediate responses with in app messaging and I’m assuming the shop/mechanic would be the responder? You would have to burn emails notifications on chats trying to create a new communication channel between the parties. Maybe a ‘Send a message’ feature that just emails the mechanic from the system rather than a full real time chat box out of the gate. We can always upgrade to that once the real time/notification/response time is confirmed so that the UX doesn’t degrade.
+I don’t like how many different links/buttons lead to the same page - if it is a link/navigation instead of just a stat/indicator it should bring you somewhere different than the one next to it. I’m specifically talking about the stat cards in the various dashboards and home pages that just bring you to root pages like the vessels list
+An example that may be relevant - imagine you have 2 stat cards that cause navigation, all maintenance and overdue maintenance, clicking on them should give you different results. All maintenance could drop you into the root maintenance, but clicking overdue maintenance should automatically include a filter to show you the overdue maintenance. 
+Conversely, the same action should lead you down the same path with minimal variation in experience
+An example is - you click request a service from the root home page and it brings you to the vessels list. But you click the same button from the dashboard home page and it opens a modal to submit maintenance
+Make sure that if you have to deviate the user during a flow you have a mechanism to bring them back. I think I ran into this when starting to create a new request - I needed to add a preferred mechanic as I had none but that left me in the mechanics area instead of brining me back to the service request I was trying to start
+Be careful about layout shift - example is the mechanic modal shifts its height as you click through the tabs. A general rule is ‘as little layout shift as possible’ through each UI interaction - fixed modal heights are always good
+It’s confusing having the layout of the app entirely change between each home page/dashboard - try to stick with either a header based or sidebar based nav. It feels like 2 apps even though I am viewing only a single user role
+Another example - home page 1 has a notifications icon, dashboard home page as an alerts page. Do those display the same data?
+Find mechanics page has ‘wrenches’ as a rating system, nit picky but that’s an odd rating indicator. Always try to avoid having to make users learn or understand whenever possible unless the feature is truly novel
+There are no specialization options in the dropdown
+Layout of each mechanic box is awkward and feels squished, text and icons are breaking to the next line
+I typed into the search bar and the page broke
+I typed in ‘z’ and it showed I had a match even though that character isn’t included in the only mechanic that was loaded
+The try again on your error page doesn’t work but refreshing the page does
+There is no onboarding or explanation flow when the account is created to guide the user on setting up their account
+After adding a mechanic as preferred I can not remove them from preferred
+The left side navigation is not fixed so on a taller page you scroll and the navigation options scroll away
+The vessel detail is only shown in a modal, I remember seeing a full detail page which was more appropriate for that. Higher density data and root data objects often deserve their own full width experience - either as a separate page for easier navigation/bookmarking or a full page slideout/slideup
+On a general note - filling in everything about a boat is very tedious. Ideally you would input/scan the HIN and or serial number and that data would be pulled. I always like to have an AI interpret feature for denser forms like this as alternative so they can just paste in a blob about their boat or record their voice and it is interpreted into the data model you need/support. How could we reduce the total clicks per boat to get it loaded? If someone has a fleet of 10 and they really want to track everything loading that data in would result in dozens or hundreds of clicks/navigations/form inputs etc.
+A goal I always keep in mind is ‘how little can I require from the user to input to provide them with the most data’? You always want the tradeoff being - more data is provided to the user than the user provides to the platform, especially in the early stages of the user’s lifecycle in the product.
+There are completely different modal styles from the create vessel, edit vessel when things are missing, and edit vessel with all details filled
+I’m not sure I’m able to create a vessel with all details included so I always have to create it then edit it
+All equipment types have the same form, I would expect the navigation system to have different input details than the stereo system or climate control.
+For equipment it is a bit confusing getting to a specific part of the boat, I may want the actual equipment up front rather than 3 clicks deep
+Something is off about the browser history, I go to equipment - vessel - category then I go back and it brings me to alerts?
+Then I keep going back and it is navigating me up the side menu navigation options?
+Documents and equipment look the same but documents offers a model at the second layer for picking equipment type - same purpose but totally different UI than the equipment click through
+I also don’t see how to upload documents. Does it make sense for an engine part to have a document? I would consider you upload a document for the boat directly with maybe an optional tag if it is specific to only part of the boat
+Right now that flow ends at the same place as the equipment and parts flow
+Maintenance is also showing the same initial page as documents and equipment. It doesn’t make sense for so many root pages to have the same vessel selection screen. You need to bring that data up in the UI or consider a ‘vessel selector’ global state that lets you jump into the various parts of data relevant to that vessel rather than making them reselect
+Search and filters seem to have a different UI in different parts of the application
+For the main dashboard I would want to see an overall ‘is everything ok or are there problems’? The main action of the platform is to track and manage maintenance so the status of maintenance needs to be at the forefront
+View profile from the dashboard home leads to a 404
+
+
+
 Condition Survey
 ·
 QR Captain monorepo
