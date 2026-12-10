@@ -3,6 +3,8 @@
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { GlassCard, GlassBadge } from "@/components/ui/glass";
+import { OwnerPhase7Tooltip } from "@/components/onboarding/phases/OwnerPhases";
+import { MechanicPhase2Tooltip, MechanicPhase6Tooltip } from "@/components/onboarding/phases/MechanicPhases";
 import { FileText, ExternalLink, Download } from "lucide-react";
 import { MechanicConnectOnboarding } from "@/components/MechanicConnectOnboarding";
 import Link from "next/link";
@@ -36,6 +38,9 @@ export default function InvoicesPage() {
   const isMechanic = me?.role === "mechanic";
 
   return (
+    <OwnerPhase7Tooltip>
+    <MechanicPhase2Tooltip>
+    <MechanicPhase6Tooltip>
     <div className="p-6 max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
@@ -137,5 +142,8 @@ export default function InvoicesPage() {
         </div>
       )}
     </div>
+    </MechanicPhase6Tooltip>
+    </MechanicPhase2Tooltip>
+    </OwnerPhase7Tooltip>
   );
 }

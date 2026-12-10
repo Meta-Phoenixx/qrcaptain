@@ -726,3 +726,87 @@ export const getUserById = internalQuery({
     return ctx.db.get(userId);
   },
 });
+
+// ============ SPRINT 6: MULTI-PHASE ONBOARDING ============
+
+export const completeOnboardingPhase = mutation({
+  args: { phase: v.number() },
+  handler: async (ctx, { phase }) => {
+    const user = await getAuthenticatedUser(ctx);
+    if (!user) throw new Error("Not authenticated");
+    const existing: number[] = user.onboardingPhasesCompleted
+      ? JSON.parse(user.onboardingPhasesCompleted)
+      : [];
+    if (!existing.includes(phase)) existing.push(phase);
+    await ctx.db.patch(user._id, {
+      onboardingPhase: phase,
+      onboardingPhasesCompleted: JSON.stringify(existing),
+    });
+    return { phase, completed: existing };
+  },
+});
+
+export const restartOnboarding = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getAuthenticatedUser(ctx);
+    if (!user) throw new Error("Not authenticated");
+    await ctx.db.patch(user._id, {
+      onboardingCompleted: false,
+      onboardingPhase: 0,
+      onboardingPhasesCompleted: JSON.stringify([]),
+      onboardingSkippedAt: undefined,
+    });
+  },
+});
+
+export const getOnboardingStatus = query({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getAuthenticatedUser(ctx);
+    if (!user) return null;
+    const phasesCompleted: number[] = user.onboardingPhasesCompleted
+      ? JSON.parse(user.onboardingPhasesCompleted)
+      : [];
+    return {
+      role: user.role,
+      isCompleted: user.onboardingCompleted === true,
+      wasSkipped: user.onboardingSkippedAt !== undefined,
+      currentPhase: user.onboardingPhase ?? 0,
+      phasesCompleted,
+      hasPhaseCompleted: (phase: number) => phasesCompleted.includes(phase),
+    };
+  },
+});
+
+export const getFleetManagerOnboardingStatus = query({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getAuthenticatedUser(ctx);
+    if (!user || user.role !== "fleet_manager") return null;
+    const requiredFields = {
+      firstName: !!user.firstName,
+      lastName: !!user.lastName,
+      phone: !!user.phone,
+      companyName: !!user.companyName,
+      businessAddress: !!user.businessAddress,
+    };
+    const phasesCompleted: number[] = user.onboardingPhasesCompleted
+      ? JSON.parse(user.onboardingPhasesCompleted)
+      : [];
+    const completedCount = Object.values(requiredFields).filter(Boolean).length;
+    const totalRequired = Object.keys(requiredFields).length;
+    return {
+      isCompleted: user.onboardingCompleted === true,
+      wasSkipped: user.onboardingSkippedAt !== undefined,
+      completedAt: user.onboardingCompletedAt,
+      skippedAt: user.onboardingSkippedAt,
+      requiredFields,
+      completedCount,
+      totalRequired,
+      progressPercent: Math.round((completedCount / totalRequired) * 100),
+      currentPhase: user.onboardingPhase ?? 0,
+      phasesCompleted,
+    };
+  },
+});
