@@ -140,6 +140,10 @@ const ownerPhasesSrc = fs.existsSync(ownerPhasesPath) ? fs.readFileSync(ownerPha
 const mechanicPhasesPath = path.resolve(__dirname, "../components/onboarding/phases/MechanicPhases.tsx");
 const mechanicPhasesSrc = fs.existsSync(mechanicPhasesPath) ? fs.readFileSync(mechanicPhasesPath, "utf-8") : "";
 
+const fleetPhasesSrc = fs.existsSync(path.resolve(__dirname, "../components/onboarding/phases/FleetManagerPhases.tsx"))
+  ? fs.readFileSync(path.resolve(__dirname, "../components/onboarding/phases/FleetManagerPhases.tsx"), "utf-8")
+  : "";
+
 describe("Sprint 7: phase tooltip files exist and use PhaseTooltip", () => {
   test("OwnerPhases.tsx uses PhaseTooltip", () => {
     expect(ownerPhasesSrc).toContain("PhaseTooltip");
@@ -157,6 +161,56 @@ describe("Sprint 7: phase tooltip files exist and use PhaseTooltip", () => {
   test("MechanicPhases exports at least 4 tooltip components", () => {
     const exports = (mechanicPhasesSrc.match(/^export function/gm) || []).length;
     expect(exports).toBeGreaterThanOrEqual(4);
+  });
+});
+
+// ─── learnMoreHref deep-links ─────────────────────────────────────────────────
+
+describe("Sprint 7: PhaseTooltip learnMoreHref deep-links to /help", () => {
+  test("PhaseTooltip accepts learnMoreHref prop", () => {
+    const tooltipSrc = fs.readFileSync(
+      path.resolve(__dirname, "../components/onboarding/PhaseTooltip.tsx"), "utf-8"
+    );
+    expect(tooltipSrc).toContain("learnMoreHref");
+    expect(tooltipSrc).toContain("Learn more");
+  });
+
+  test("OwnerPhases all link to /help with book=owner", () => {
+    const links = (ownerPhasesSrc.match(/\/help\?[^"]+/g) || []);
+    expect(links.length).toBeGreaterThanOrEqual(5);
+    links.forEach(l => expect(l).toContain("book=owner"));
+  });
+
+  test("MechanicPhases all link to /help with book=mechanic", () => {
+    const links = (mechanicPhasesSrc.match(/\/help\?[^"]+/g) || []);
+    expect(links.length).toBeGreaterThanOrEqual(4);
+    links.forEach(l => expect(l).toContain("book=mechanic"));
+  });
+
+  test("FleetManagerPhases all link to /help with book=fleet_manager", () => {
+    const links = (fleetPhasesSrc.match(/\/help\?[^"]+/g) || []);
+    expect(links.length).toBeGreaterThanOrEqual(4);
+    links.forEach(l => expect(l).toContain("book=fleet_manager"));
+  });
+
+  test("OwnerPhase3 links to Requesting Service article", () => {
+    expect(ownerPhasesSrc).toContain("Requesting+Service");
+  });
+
+  test("OwnerPhase6 links to service intervals article", () => {
+    expect(ownerPhasesSrc).toContain("Service+Intervals");
+  });
+
+  test("MechanicPhase4 links to Submitting a Quote article", () => {
+    expect(mechanicPhasesSrc).toContain("Submitting+a+Quote");
+  });
+
+  test("FleetPhase3 links to Authorizing Mechanics article", () => {
+    expect(fleetPhasesSrc).toContain("Authorizing+Mechanics");
+  });
+
+  test("FleetPhase4 links to Fleet Health Score article", () => {
+    expect(fleetPhasesSrc).toContain("Fleet+Health+Score");
   });
 });
 

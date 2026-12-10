@@ -35,6 +35,7 @@ export function OwnerPhase2Tooltip({ children }: { children?: ReactNode }) {
       body="Add a photo, equipment manifest, and key documents (registration, insurance) so mechanics can prepare the right tools and parts before quoting."
       cta="Open vessel setup wizard"
       onCta={() => {}}
+      learnMoreHref="/help?book=owner&category=vessels&article=Adding+a+New+Vessel"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(2)}
     >
@@ -54,6 +55,7 @@ export function OwnerPhase3Tooltip({ children }: { children?: ReactNode }) {
       body="Browse the mechanics directory to find someone in your area, then hit "Request Service" on a vessel or from the work orders page. The mechanic reviews your vessel details and sends back a quote."
       cta="Browse mechanics"
       onCta={() => router.push("/mechanics")}
+      learnMoreHref="/help?book=owner&category=work_orders&article=Requesting+Service"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(3)}
     >
@@ -70,6 +72,7 @@ export function OwnerPhase4Tooltip({ children }: { children?: ReactNode }) {
       phase={4}
       title="You have a quote!"
       body="Review the mechanic's labor rate, estimated hours, and materials breakdown. Accepting locks in the mechanic and starts the job. Declining lets you request a new quote from a different mechanic."
+      learnMoreHref="/help?book=owner&category=work_orders&article=Reviewing+Quotes"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(4)}
     >
@@ -86,6 +89,7 @@ export function OwnerPhase5Tooltip({ children }: { children?: ReactNode }) {
       phase={5}
       title="Track your job in real time"
       body="Open any work order and use the Chat tab to message your mechanic directly, the Photos tab to see before/during/after progress photos, and the Parts tab to see what's been installed."
+      learnMoreHref="/help?book=owner&category=work_orders&article=Tracking+Work+in+Progress"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(5)}
     >
@@ -102,6 +106,7 @@ export function OwnerPhase6Tooltip({ children }: { children?: ReactNode }) {
       phase={6}
       title="Stay ahead of service"
       body="The maintenance tracker predicts when each system is due for service based on your equipment manifest and completed jobs. Add equipment in your vessel profile to improve predictions."
+      learnMoreHref="/help?book=owner&category=equipment&article=Service+Intervals+%26+Reminders"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(6)}
     >
@@ -118,6 +123,7 @@ export function OwnerPhase7Tooltip({ children }: { children?: ReactNode }) {
       phase={7}
       title="Receiving invoices"
       body="When a mechanic completes a job, they send an invoice via Stripe. You'll see it here with a link to pay online or download the PDF. All invoice history is kept here permanently."
+      learnMoreHref="/help?book=owner&category=billing&article=Rating+a+Mechanic"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(7)}
     >

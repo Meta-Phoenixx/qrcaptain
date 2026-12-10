@@ -34,6 +34,7 @@ export function FleetPhase2Tooltip({ children }: { children?: ReactNode }) {
       body="Each vessel gets its own QR code that mechanics scan on-site. Add vessel details (make, model, year) so mechanics can prepare quotes accurately. You can add as many vessels as your plan allows."
       cta="Add a vessel"
       onCta={() => router.push("/vessels")}
+      learnMoreHref="/help?book=fleet_manager&category=vessels&article=Adding+Vessels+to+a+Fleet"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(2)}
     >
@@ -50,6 +51,7 @@ export function FleetPhase3Tooltip({ children }: { children?: ReactNode }) {
       phase={3}
       title="Authorize mechanics for your fleet"
       body="Mechanics don't automatically get access to your fleet's vessels — you authorize them per fleet. Open Fleet Settings → Mechanics tab to add your preferred mechanics. You can assign a primary mechanic who appears on the fleet dashboard."
+      learnMoreHref="/help?book=fleet_manager&category=mechanics&article=Authorizing+Mechanics+for+Your+Fleet"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(3)}
     >
@@ -66,6 +68,7 @@ export function FleetPhase4Tooltip({ children }: { children?: ReactNode }) {
       phase={4}
       title="Your Fleet Health Score"
       body="The donut score reflects the service status of all vessels — green means current, yellow means due soon, red means overdue. The KPI tiles show open work orders, overdue services, and assigned mechanics at a glance."
+      learnMoreHref="/help?book=fleet_manager&category=vessels&article=Understanding+the+Fleet+Health+Score"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(4)}
     >
@@ -82,6 +85,7 @@ export function FleetPhase5Tooltip({ children }: { children?: ReactNode }) {
       phase={5}
       title="Managing service requests"
       body="You can request service for any fleet vessel directly from the Command Center or from the work orders page. Mechanics submit quotes you review and accept. You can message mechanics directly from the fleet dashboard."
+      learnMoreHref="/help?book=fleet_manager&category=work_orders&article=Requesting+Service+for+a+Fleet+Vessel"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(5)}
     >
@@ -98,6 +102,7 @@ export function FleetPhase6Tooltip({ children }: { children?: ReactNode }) {
       phase={6}
       title="Reports & distress notices"
       body="Captains and vessel operators file trip reports and distress notices here. As fleet manager you can resolve and close notices. The maintenance calendar shows predicted service dates across all vessels."
+      learnMoreHref="/help?book=fleet_manager&category=work_orders&article=Reviewing+and+Accepting+Mechanic+Quotes"
       phasesCompleted={phasesCompleted}
       onDismiss={() => dismiss(6)}
     >
