@@ -9,16 +9,16 @@ function translateError(error: Error): { title: string; explanation: string; sug
 
   if (msg.includes("is not a function") || msg.includes("cannot read") || msg.includes("undefined")) {
     return {
-      title: "Data rendering error",
-      explanation: `A vessel field contained unexpected data: "${error.message}". This is a code bug triggered by this vessel's specific data.`,
-      suggestion: "Share this error with the team — include the vessel ID from the URL. Try visiting a different vessel in the meantime.",
+      title: "Something went wrong",
+      explanation: "We had trouble loading this vessel's data. Please try refreshing.",
+      suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
   if (msg.includes("useaction") || msg.includes("convex")) {
     return {
-      title: "Convex connection error",
-      explanation: `A real-time database call failed: "${error.message}".`,
-      suggestion: "This may resolve on refresh. If not, check the Convex dashboard for deployment errors.",
+      title: "Something went wrong",
+      explanation: "We had trouble connecting to our servers. Please try again in a moment.",
+      suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
   if (msg.includes("not found") || msg.includes("404")) {

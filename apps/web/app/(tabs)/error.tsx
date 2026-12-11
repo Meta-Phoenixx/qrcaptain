@@ -11,9 +11,9 @@ function translateError(error: Error): { title: string; explanation: string; sug
 
   if (msg.includes("useaction") || msg.includes("usemutation") || msg.includes("convex hook")) {
     return {
-      title: "Real-time connection error",
-      explanation: "A Convex function was called with the wrong hook type (action vs. mutation). This is a code bug, not a user error.",
-      suggestion: "Check that actions use useAction() and mutations use useMutation() in the relevant component.",
+      title: "Something went wrong",
+      explanation: "We had trouble connecting to our servers. Please try again in a moment.",
+      suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
 
@@ -43,32 +43,32 @@ function translateError(error: Error): { title: string; explanation: string; sug
 
   if (msg.includes("convex") || msg.includes("query") || msg.includes("mutation")) {
     return {
-      title: "Database error",
-      explanation: "A request to the QR Captain database failed. This may be a temporary issue or a schema mismatch.",
-      suggestion: "Refresh and try again. If it keeps happening, check the Convex dashboard for deployment errors.",
+      title: "Something went wrong",
+      explanation: "We had trouble loading your data. This is usually temporary.",
+      suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
 
   if (msg.includes("chunk") || msg.includes("loading chunk") || msg.includes("module")) {
     return {
       title: "Page load error",
-      explanation: "A piece of the app failed to load, usually after a new deployment. This resolves itself on refresh.",
-      suggestion: "Hard refresh the page (Cmd+Shift+R / Ctrl+Shift+R).",
+      explanation: "Part of the app didn't load correctly. A quick refresh usually fixes this.",
+      suggestion: "Refresh the page. If it keeps happening, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
 
   if (msg.includes("hydration") || msg.includes("text content")) {
     return {
-      title: "Rendering mismatch",
-      explanation: "The server and client rendered different content. This is a code bug, usually in a component that reads browser-only state on first render.",
-      suggestion: "Hard refresh. If it persists, check for useEffect / localStorage reads that run server-side.",
+      title: "Something went wrong",
+      explanation: "We ran into an issue loading this page. Please try refreshing.",
+      suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
     };
   }
 
   return {
-    title: "Unexpected error",
-    explanation: error?.message || "An unknown error occurred.",
-    suggestion: "Try refreshing. If this keeps happening, copy the error details below and share them with the team.",
+    title: "Something went wrong",
+    explanation: "We ran into an unexpected issue. Please try again.",
+    suggestion: "Refresh and try again. If the issue persists, please reach out to our support team at support@theqrcaptain.com.",
   };
 }
 
