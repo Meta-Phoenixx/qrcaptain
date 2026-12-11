@@ -3,18 +3,28 @@
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { MechanicConnectOnboarding } from "@/components/MechanicConnectOnboarding";
 
 function ProfileContent() {
   const a = api as any;
   const me = useQuery(a.users.currentUser);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const connectSuccess = searchParams.get("connect") === "success";
   const [editing, setEditing] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const updateProfile = useMutation(a.users.updateProfile);
+  const restartOnboarding = useMutation(a.users.restartOnboarding);
+
+  async function handleRestartOnboarding() {
+    await restartOnboarding({});
+    const role = me?.role;
+    if (role === "mechanic") router.push("/onboarding/mechanic");
+    else if (role === "fleet_manager") router.push("/onboarding/fleet-manager");
+    else router.push("/onboarding/owner");
+  }
 
   function startEdit() {
     setFirstName(me?.firstName ?? "");
@@ -125,6 +135,12 @@ function ProfileContent() {
                 >
                   Billing &amp; Subscription
                 </a>
+                <button
+                  onClick={handleRestartOnboarding}
+                  className="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 text-sm font-medium transition-colors"
+                >
+                  Restart Onboarding
+                </button>
               </div>
             </>
           )}

@@ -7,6 +7,7 @@ import { api } from "../../../../../convex/_generated/api";
 import { Id } from "../../../../../convex/_generated/dataModel";
 import { FleetDashboard } from "@/components/fleet-dashboard";
 import { AppSideNav } from "@/components/app-side-nav";
+import { FleetPhase2Tooltip, FleetPhase3Tooltip, FleetPhase4Tooltip } from "@/components/onboarding/phases/FleetManagerPhases";
 
 export default function FleetPage() {
   const router = useRouter();
@@ -31,6 +32,9 @@ export default function FleetPage() {
   if (fleetList.length > 0 && !selectedFleetId) setSelectedFleetId(fleetList[0]._id);
 
   return (
+    <FleetPhase2Tooltip>
+    <FleetPhase3Tooltip>
+    <FleetPhase4Tooltip>
     <div className="flex min-h-screen bg-[#0f1929]">
       <AppSideNav />
       <main className="flex-1 min-w-0 overflow-x-hidden">
@@ -41,5 +45,8 @@ export default function FleetPage() {
         />
       </main>
     </div>
+    </FleetPhase4Tooltip>
+    </FleetPhase3Tooltip>
+    </FleetPhase2Tooltip>
   );
 }

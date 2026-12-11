@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { AppSideNav } from "@/components/app-side-nav";
 import { WorkOrderRequestForm } from "@/components/work-order-request-form";
 import { QuoteViewer } from "@/components/quote-viewer";
-import { OwnerPhase3Tooltip } from "@/components/onboarding/phases/OwnerPhases";
+import { OwnerPhase3Tooltip, OwnerPhase4Tooltip, OwnerPhase5Tooltip } from "@/components/onboarding/phases/OwnerPhases";
 
 const a = api as any;
 
@@ -49,6 +49,8 @@ export default function MyWorkOrdersPage() {
 
   return (
     <OwnerPhase3Tooltip>
+    <OwnerPhase4Tooltip>
+    <OwnerPhase5Tooltip>
       <div className="flex min-h-screen bg-[#0f1929]">
         <AppSideNav />
 
@@ -153,6 +155,8 @@ export default function MyWorkOrdersPage() {
       {viewingQuoteId && (
         <QuoteViewer workOrderId={viewingQuoteId} onClose={() => setViewingQuoteId(null)} />
       )}
+    </OwnerPhase5Tooltip>
+    </OwnerPhase4Tooltip>
     </OwnerPhase3Tooltip>
   );
 }
