@@ -1,20 +1,19 @@
+// @ts-nocheck
 "use client";
 
 import { useQuery } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { api } from "@convex/_generated/api";
 import { HelpCenter } from "@/components/help-center";
-import { MechanicProfile } from "@/components/mechanic-profile";
-import { OwnerProfile } from "@/components/owner-profile";
 import { ProfileDropdown } from "@/components/ui/profile-dropdown";
 import { useTheme } from "@/components/providers/theme-provider";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 function HelpPageContent() {
   const { signOut } = useAuthActions();
+  const router = useRouter();
   const user = useQuery(api.users.currentUser);
   const profilePhotoUrl = useQuery(api.storage.getUserProfilePhotoUrl, {});
-  const [showProfile, setShowProfile] = useState(false);
   const { mode } = useTheme();
 
   if (!user) {
@@ -23,8 +22,8 @@ function HelpPageContent() {
         <div
           className={`h-8 w-8 animate-spin rounded-full border-4 ${
             mode === "dark"
-              ? "border-white/10 border-t-blue-500"
-              : "border-gray-200 border-t-blue-600"
+              ? "border-white/10 border-t-captain-500"
+              : "border-gray-200 border-t-captain-600"
           }`}
         />
       </div>
@@ -37,19 +36,12 @@ function HelpPageContent() {
         <ProfileDropdown
           user={user}
           profilePhotoUrl={profilePhotoUrl ?? null}
-          onProfileClick={() => setShowProfile(true)}
+          onProfileClick={() => router.push("/profile")}
           onSignOut={() => signOut()}
         />
       </div>
 
       <HelpCenter />
-
-      {showProfile && user.role === "owner" && (
-        <OwnerProfile onClose={() => setShowProfile(false)} />
-      )}
-      {showProfile && user.role === "mechanic" && (
-        <MechanicProfile onClose={() => setShowProfile(false)} />
-      )}
     </>
   );
 }

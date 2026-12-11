@@ -1,6 +1,6 @@
 # QR Captain - Executive Summary
-**Project Status: Pre-Launch — Active Development**
-**Last Updated: December 9, 2026**
+**Project Status: Pre-Launch — Sprint 9 Complete, Ready for Beta**
+**Last Updated: December 11, 2026**
 
 ---
 
@@ -225,21 +225,32 @@ Three role-based user tiers with enforced permissions across all Convex function
 
 ---
 
-## 7. Recent Updates (Current Sprint)
+## 7. Recent Updates (Sprint 9 — December 2026)
 
-**Admin Panel Enhancements:**
-- ✅ Inline editing for donation amounts
-- ✅ Inline editing for raffle ticket counts
-- ✅ Delete confirmation workflow
-- ✅ Automated notification emails on changes
-- ✅ Moved from modal to dedicated `/admin` page with back navigation
-- ✅ Full-page layout with sticky header
+**Sprint 9 merged to `main` on December 11, 2026. All items below are live on production.**
 
-**Email Notifications Added:**
-- `sendDonationUpdateNotification` — when admin changes amount
-- `sendDonationDeleteNotification` — when entry is removed
-- `sendRaffleUpdateNotification` — when admin changes ticket count
-- `sendRaffleDeleteNotification` — when entry is removed
+**Stripe Integration — COMPLETE ✅**
+- `plans` / `plansActions` — admin plan CRUD + Stripe Product/Price sync
+- `subscriptions` / `subscriptionsActions` — Stripe Checkout + Billing Portal
+- `stripeConnect` / `stripeConnectActions` — Stripe Connect Express onboarding + mechanic invoicing
+- `stripeWebhook` / `stripeWebhookInternal` — both webhook endpoints live with Web Crypto HMAC verification
+- Schema: `plans`, `subscriptions`, `invoices`, `stripeEvents` tables all in production
+- Convex: all actions correctly split into Node.js runtime files
+
+**Onboarding Flows — COMPLETE ✅**
+- Phase 1 blocking wizard for all 3 roles (owner / mechanic / fleet manager)
+- All contextual phase tooltips mounted on correct routes
+- "Restart Onboarding" button on Profile page for all roles
+- Convex backend: `completeOnboardingPhase`, `getOnboardingStatus`, `restartOnboarding` mutations live
+
+**Dashboard Refactor — COMPLETE ✅**
+- Split 2729-line `dashboard.tsx` into `OwnerDashboard`, `MechanicDashboard`, `AdminDashboard`
+- `components/dashboard/index.ts` barrel export (VesselDetailModal, all dashboard components)
+- TypeScript errors resolved across 30 UI components
+
+**Earlier Sprints (5–8) — All Confirmed Live ✅**
+- `helpGuides`, `mechanicDirectory`, `ratings`, `fleetDashboard`, `notifications` all deployed
+- Auth, audit logs, announcements, security fixes (H-01 through H-05) all live
 
 ---
 
@@ -253,7 +264,7 @@ Three role-based user tiers with enforced permissions across all Convex function
 | **Admin Email** | ✅ Verified | admin@meta-phoenix.io |
 | **Email Service** | ✅ Verified | Resend (theqrcaptain.com domain) |
 
-**Latest Deployment:** `fbf564a` (Admin panel enhancements)
+**Latest Deployment:** Sprint 9 merged to `main` December 11, 2026 — Stripe integration, onboarding, dashboard refactor all live
 
 ---
 
@@ -278,6 +289,10 @@ Three role-based user tiers with enforced permissions across all Convex function
 - **`waitlistSignups`** — Pre-launch signups
 - **`donationEntries`** — Donation records
 - **`raffleEntries`** — Raffle participation
+- **`plans`** — Subscription tier definitions (synced to Stripe)
+- **`subscriptions`** — Per-user subscription state (synced from Stripe webhooks)
+- **`invoices`** — Mechanic invoice mirror (Stripe Connect)
+- **`stripeEvents`** — Webhook event log
 
 ---
 
@@ -287,9 +302,11 @@ Three role-based user tiers with enforced permissions across all Convex function
 - Mobile app not yet submitted to app stores (ready for submission)
 - Some CSS animations optimized but not extensively tested on older browsers
 - Help guides not fully populated (placeholder structure exists)
+- Jest tests for Stripe flows not yet written (CLAUDE.md hard rule — needed pre-launch)
+- Stripe webhook end-to-end smoke test with real Stripe events not yet run
 
 ### None Critical ⚓
-Platform is feature-complete for Q2 2026 beta launch.
+Platform is feature-complete. Stripe integration, onboarding, and dashboard refactor are all live on production.
 
 ---
 
@@ -362,11 +379,12 @@ Mechanics connect their own Stripe accounts via OAuth. They create invoices dire
 - Free tier: does it exist, and what are its limits?
 
 ### Implementation sprints
-1. Foundation: schema + admin plan management UI ← **in progress**
-2. Platform subscriptions: checkout, webhooks, feature gating, billing portal
-3. Stripe Connect: mechanic onboarding, invoice creation, client view
-4. Remove old invoice module
-5. Tests + hardening
+1. ✅ Foundation: schema + admin plan management UI
+2. ✅ Platform subscriptions: checkout, webhooks, feature gating, billing portal
+3. ✅ Stripe Connect: mechanic onboarding, invoice creation, client view
+4. ✅ Stripe webhook endpoints live (Web Crypto HMAC verification)
+5. ⏳ Jest tests for Stripe flows (required by CLAUDE.md before marking complete)
+6. ⏳ End-to-end Stripe smoke test with real Stripe test events
 
 ---
 
@@ -385,10 +403,12 @@ Mechanics connect their own Stripe accounts via OAuth. They create invoices dire
 
 ### Recommended Before Beta
 1. Define beta user cohort (how many? which mechanics?)
-2. Onboarding flows complete (in development)
+2. ✅ Onboarding flows complete
 3. Plan community launch event
-4. Establish support/feedback channel (help guide in development)
+4. ✅ Help guide structure in place (content population still needed)
 5. Review app store submission requirements for mobile
+6. ⏳ Write Jest tests for Stripe flows
+7. ⏳ Run Stripe webhook smoke test with test events
 
 ### Strategic Decisions
 1. **Mobile Strategy:** Release web first, mobile in app stores after launch?

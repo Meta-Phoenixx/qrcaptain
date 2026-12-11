@@ -11,8 +11,6 @@ import { OwnerWorkOrderViewer } from "./owner-work-order-viewer";
 import { NotificationBell, NotificationsPanel } from "./notifications";
 import { AccessRequestModal } from "./access-request-modal";
 import { FleetManagerOnboarding } from "./fleet-manager-onboarding";
-import { MechanicProfile } from "./mechanic-profile";
-import { OwnerProfile } from "./owner-profile";
 import { WorkOrderEditor } from "./work-order-editor";
 import { MechanicQuoteForm } from "./mechanic-quote-form";
 import { QuoteViewer } from "./quote-viewer";
@@ -111,7 +109,6 @@ export function Dashboard() {
   const profilePhotoUrl = useQuery(api.storage.getUserProfilePhotoUrl, {});
   const [showNotifications, setShowNotifications] = useState(false);
   const [selectedRequestId, setSelectedRequestId] = useState<Id<"accessRequests"> | null>(null);
-  const [showProfile, setShowProfile] = useState(false);
   const [openMechanicOnboarding, setOpenMechanicOnboarding] = useState(false);
   const { mode, toggleTheme } = useTheme();
   
@@ -290,7 +287,7 @@ export function Dashboard() {
             <ProfileDropdown
               user={user}
               profilePhotoUrl={profilePhotoUrl ?? null}
-              onProfileClick={() => setShowProfile(true)}
+              onProfileClick={() => router.push("/profile")}
               onSignOut={() => signOut()}
             />
           </div>
@@ -324,15 +321,7 @@ export function Dashboard() {
         />
       )}
 
-      {/* Profile Modal - Role-specific */}
-      {showProfile && user.role === "owner" && (
-        <OwnerProfile onClose={() => setShowProfile(false)} />
-      )}
-      {showProfile && user.role === "mechanic" && (
-        <MechanicProfile onClose={() => setShowProfile(false)} />
-      )}
-
-      {/* Notification-linked modals */}
+            {/* Notification-linked modals */}
       {/* Quote Viewer - Owner viewing mechanic's quote */}
       {viewingQuoteId && (
         <QuoteViewer
