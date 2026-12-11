@@ -7,6 +7,7 @@ import { OwnerPhase7Tooltip } from "@/components/onboarding/phases/OwnerPhases";
 import { MechanicPhase2Tooltip, MechanicPhase6Tooltip } from "@/components/onboarding/phases/MechanicPhases";
 import { FileText, ExternalLink, Download } from "lucide-react";
 import { MechanicConnectOnboarding } from "@/components/MechanicConnectOnboarding";
+import { AppSideNav } from "@/components/app-side-nav";
 import Link from "next/link";
 
 const STATUS_COLOR: Record<string, "blue" | "green" | "yellow" | "red"> = {
@@ -29,8 +30,11 @@ export default function InvoicesPage() {
 
   if (me === undefined) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="w-8 h-8 border-2 border-captain-500 border-t-transparent rounded-full animate-spin" />
+      <div className="flex min-h-screen bg-[#0f1929]">
+        <AppSideNav />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-captain-500 border-t-transparent rounded-full animate-spin" />
+        </main>
       </div>
     );
   }
@@ -38,6 +42,9 @@ export default function InvoicesPage() {
   const isMechanic = me?.role === "mechanic";
 
   return (
+    <div className="flex min-h-screen bg-[#0f1929]">
+    <AppSideNav />
+    <main className="flex-1 min-w-0 overflow-x-hidden">
     <OwnerPhase7Tooltip>
     <MechanicPhase2Tooltip>
     <MechanicPhase6Tooltip>
@@ -145,5 +152,7 @@ export default function InvoicesPage() {
     </MechanicPhase6Tooltip>
     </MechanicPhase2Tooltip>
     </OwnerPhase7Tooltip>
+    </main>
+    </div>
   );
 }

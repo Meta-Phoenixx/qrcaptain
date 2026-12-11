@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { GlassCard, GlassButton, GlassBadge } from "@/components/ui/glass";
 import { Check, Infinity, Zap } from "lucide-react";
+import { AppSideNav } from "@/components/app-side-nav";
 
 export default function PricingPage() {
   const a = api as any;
@@ -38,6 +39,9 @@ export default function PricingPage() {
   const annualSavingsPct = 17; // ~2 months free
 
   return (
+    <div className="flex min-h-screen bg-[#0f1929]">
+    <AppSideNav />
+    <main className="flex-1 min-w-0 overflow-x-hidden">
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-captain-950/30 to-gray-950 py-16 px-4">
       {/* Header */}
       <div className="max-w-5xl mx-auto text-center mb-12">
@@ -194,6 +198,8 @@ export default function PricingPage() {
       <p className="text-center text-xs text-gray-600 mt-12">
         Secure payment via Stripe. Cancel or change plans anytime from your billing settings.
       </p>
+    </div>
+    </main>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GlassCard, GlassButton, GlassBadge } from "@/components/ui/glass";
 import { CreditCard, ExternalLink, CheckCircle, AlertTriangle, Calendar, Zap } from "lucide-react";
+import { AppSideNav } from "@/components/app-side-nav";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -164,6 +165,9 @@ function StatusBadge({ status }: { status: string }) {
 
 export default function BillingPage() {
   return (
+    <div className="flex min-h-screen bg-[#0f1929]">
+    <AppSideNav />
+    <main className="flex-1 min-w-0 overflow-x-hidden">
     <div className="p-6">
       <div className="mb-8">
         <h1 className="font-heading text-2xl font-bold text-white mb-1">Billing & Subscription</h1>
@@ -178,6 +182,8 @@ export default function BillingPage() {
       >
         <BillingContent />
       </Suspense>
+    </div>
+    </main>
     </div>
   );
 }
