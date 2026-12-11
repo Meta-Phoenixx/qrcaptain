@@ -52,7 +52,7 @@ export function OwnerPhase3Tooltip({ children }: { children?: ReactNode }) {
     <PhaseTooltip
       phase={3}
       title="How to request service"
-      body="Browse the mechanics directory to find someone in your area, then hit "Request Service" on a vessel or from the work orders page. The mechanic reviews your vessel details and sends back a quote."
+      body={`Browse the mechanics directory to find someone in your area, then hit "Request Service" on a vessel or from the work orders page. The mechanic reviews your vessel details and sends back a quote.`}
       cta="Browse mechanics"
       onCta={() => router.push("/mechanics")}
       learnMoreHref="/help?book=owner&category=work_orders&article=Requesting+Service"

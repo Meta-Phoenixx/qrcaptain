@@ -1,14 +1,15 @@
-"use node";
 import { v } from "convex/values";
 import { action, internalMutation, query } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { internal } from "./_generated/api";
-import Stripe from "stripe";
 
 function getStripe() {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  let Stripe: any;
+  try { Stripe = require("stripe"); } catch { throw new Error("stripe package not available"); }
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY not configured");
-  return new Stripe(key, { apiVersion: "2024-11-20.acacia" as any });
+  return new Stripe(key, { apiVersion: "2024-11-20.acacia" });
 }
 
 // ─── Queries ─────────────────────────────────────────────────────────────────

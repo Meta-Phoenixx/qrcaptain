@@ -1,4 +1,3 @@
-"use node";
 import { v } from "convex/values";
 import { mutation, query, action } from "./_generated/server";
 import { requireAdmin, getAuthenticatedUser } from "./lib/auth";
@@ -10,7 +9,8 @@ declare const process: { env: Record<string, string | undefined> };
 
 function getStripe() {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const Stripe = require("stripe");
+  let Stripe: any;
+  try { Stripe = require("stripe"); } catch { throw new Error("stripe package not available"); }
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
   return new Stripe(key, { apiVersion: "2024-11-20.acacia" });
