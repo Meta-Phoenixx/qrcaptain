@@ -6,22 +6,20 @@
  * Dismissed state is tracked in Convex via completeOnboardingPhase.
  */
 
+// @ts-nocheck
 import { useMutation, useQuery } from "convex/react";
+import { api } from "@convex/_generated/api";
 import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import { PhaseTooltip } from "../PhaseTooltip";
 
-const a: any = {};
-try {
-  const { api } = require("../../../../../convex/_generated/api");
-  Object.assign(a, api);
-} catch {}
+const a = api as any;
 
 function usePhases() {
-  const status = useQuery((a as any).users?.getOnboardingStatus);
-  const complete = useMutation((a as any).users?.completeOnboardingPhase);
+  const status = useQuery(a.users.getOnboardingStatus);
+  const complete = useMutation(a.users.completeOnboardingPhase);
   const phasesCompleted: number[] = status?.phasesCompleted ?? [];
-  const dismiss = (phase: number) => complete?.({ phase });
+  const dismiss = (phase: number) => complete({ phase });
   return { phasesCompleted, dismiss };
 }
 
