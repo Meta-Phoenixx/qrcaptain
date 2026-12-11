@@ -3,17 +3,24 @@ import { internal } from "./_generated/api";
 
 declare const process: { env: Record<string, string | undefined> };
 
-function getStripe() {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  let Stripe: any;
-  try { Stripe = require("stripe"); } catch { throw new Error("stripe package not available"); }
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
-  return new Stripe(key, { apiVersion: "2024-11-20.acacia" });
+async function verifyStripeSignature(body: string, sigHeader: string, secret: string): Promise<boolean> {
+  const parts = sigHeader.split(",");
+  let timestamp = "";
+  const signatures: string[] = [];
+  for (const part of parts) {
+    if (part.startsWith("t=")) timestamp = part.slice(2);
+    if (part.startsWith("v1=")) signatures.push(part.slice(3));
+  }
+  if (!timestamp || signatures.length === 0) return false;
+  const payload = `${timestamp}.${body}`;
+  const keyData = new TextEncoder().encode(secret);
+  const key = await crypto.subtle.importKey("raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload)));
+  const expected = Array.from(sig).map(b => b.toString(16).padStart(2, "0")).join("");
+  return signatures.some(s => s === expected);
 }
 
 export const stripeWebhook = httpAction(async (ctx, request) => {
-  const stripe = getStripe();
   const body = await request.text();
   const sig = request.headers.get("stripe-signature");
 
@@ -26,12 +33,16 @@ export const stripeWebhook = httpAction(async (ctx, request) => {
     return new Response("STRIPE_WEBHOOK_SECRET is not set", { status: 500 });
   }
 
-  let event: ReturnType<typeof stripe.webhooks.constructEvent>;
+  const valid = await verifyStripeSignature(body, sig, webhookSecret);
+  if (!valid) {
+    return new Response("Webhook signature verification failed", { status: 400 });
+  }
+
+  let event: { id: string; type: string; data: { object: unknown } };
   try {
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Invalid signature";
-    return new Response(`Webhook signature verification failed: ${msg}`, { status: 400 });
+    event = JSON.parse(body);
+  } catch {
+    return new Response("Invalid JSON", { status: 400 });
   }
 
   // Idempotency check — skip if already processed
@@ -117,7 +128,6 @@ export const stripeWebhook = httpAction(async (ctx, request) => {
 });
 
 export const stripeConnectWebhook = httpAction(async (ctx, request) => {
-  const stripe = getStripe();
   const body = await request.text();
   const sig = request.headers.get("stripe-signature");
 
@@ -130,12 +140,16 @@ export const stripeConnectWebhook = httpAction(async (ctx, request) => {
     return new Response("STRIPE_CONNECT_WEBHOOK_SECRET is not set", { status: 500 });
   }
 
-  let event: ReturnType<typeof stripe.webhooks.constructEvent>;
+  const valid = await verifyStripeSignature(body, sig, webhookSecret);
+  if (!valid) {
+    return new Response("Connect webhook signature verification failed", { status: 400 });
+  }
+
+  let event: { id: string; type: string; data: { object: unknown } };
   try {
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Invalid signature";
-    return new Response(`Connect webhook signature verification failed: ${msg}`, { status: 400 });
+    event = JSON.parse(body);
+  } catch {
+    return new Response("Invalid JSON", { status: 400 });
   }
 
   const alreadyProcessed = await ctx.runQuery(internal.stripeWebhookInternal.eventExists, {
