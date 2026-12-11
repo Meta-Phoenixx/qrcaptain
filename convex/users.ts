@@ -753,6 +753,7 @@ export const restartOnboarding = mutation({
     if (!user) throw new Error("Not authenticated");
     await ctx.db.patch(user._id, {
       onboardingCompleted: false,
+      onboardingCompletedAt: undefined,
       onboardingPhase: 0,
       onboardingPhasesCompleted: JSON.stringify([]),
       onboardingSkippedAt: undefined,

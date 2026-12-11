@@ -106,8 +106,10 @@ function ProfileContent() {
       // currently ON → turn OFF
       await setOnboardingCompleted({ completed: true });
     } else {
-      // currently OFF → turn ON (restart)
+      // currently OFF → turn ON (restart), then route to dashboard to trigger flow
       await restartOnboarding({});
+      const dashRoute = me?.role === "mechanic" ? "/home" : me?.role === "fleet_manager" ? "/fleet" : "/my-dashboard";
+      router.push(dashRoute);
     }
   }
 
