@@ -6,6 +6,7 @@ import { api } from "@convex/_generated/api";
 import { useState, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { MechanicConnectOnboarding } from "@/components/MechanicConnectOnboarding";
+import { AppSideNav } from "@/components/app-side-nav";
 import { ChevronLeft, Camera, CreditCard, HelpCircle } from "lucide-react";
 
 function ToggleSwitch({ checked, onChange }: { checked: boolean; onChange: () => void }) {
@@ -112,8 +113,11 @@ function ProfileContent() {
 
   if (me === undefined) {
     return (
-      <div className="flex-1 flex items-center justify-center min-h-screen">
-        <div className="w-8 h-8 rounded-full border-2 border-captain-400 border-t-transparent animate-spin" />
+      <div className="flex min-h-screen bg-[#0f1929]">
+        <AppSideNav />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-captain-400 border-t-transparent animate-spin" />
+        </main>
       </div>
     );
   }
@@ -140,7 +144,9 @@ function ProfileContent() {
   const labelClass = "block text-xs font-semibold text-white/40 uppercase tracking-wider mb-1.5";
 
   return (
-    <div className="min-h-screen pb-16">
+    <div className="flex min-h-screen bg-[#0f1929]">
+      <AppSideNav />
+      <main className="flex-1 min-w-0 overflow-x-hidden pb-16">
       {/* Top nav */}
       <div className="sticky top-0 z-10 backdrop-blur-xl bg-black/40 border-b border-white/[0.06] px-4 py-3 flex items-center gap-3">
         <button
@@ -373,6 +379,7 @@ function ProfileContent() {
           </div>
         )}
       </div>
+      </main>
     </div>
   );
 }
