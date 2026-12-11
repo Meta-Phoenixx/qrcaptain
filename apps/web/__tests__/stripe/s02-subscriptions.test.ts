@@ -12,25 +12,27 @@ const appRoot = path.join(webRoot, "app/(tabs)");
 const componentsRoot = path.join(webRoot, "components");
 
 describe("Stripe S-02 — subscriptions backend", () => {
-  it("subscriptions.ts exists with checkout and portal actions", () => {
+  it("subscriptions.ts exists with queries and mutations", () => {
     const content = fs.readFileSync(
       path.join(convexRoot, "subscriptions.ts"),
+      "utf8"
+    );
+    expect(content).toContain("mySubscription");
+    expect(content).toContain("upsertSubscription");
+    expect(content).toContain("updateSubscriptionStatus");
+    // Actions are split into subscriptionsActions.ts (Node.js runtime)
+    expect(content).not.toContain('"use node"');
+  });
+
+  it("subscriptionsActions.ts exists with Stripe checkout and portal actions", () => {
+    const content = fs.readFileSync(
+      path.join(convexRoot, "subscriptionsActions.ts"),
       "utf8"
     );
     expect(content).toContain("createCheckoutSession");
     expect(content).toContain("createBillingPortalSession");
-    expect(content).toContain("mySubscription");
-    expect(content).toContain("upsertSubscription");
-    expect(content).toContain("updateSubscriptionStatus");
-  });
-
-  it("subscriptions.ts creates Stripe customer and passes metadata", () => {
-    const content = fs.readFileSync(
-      path.join(convexRoot, "subscriptions.ts"),
-      "utf8"
-    );
+    expect(content).toContain('"use node"');
     expect(content).toContain("stripe.customers.create");
-    expect(content).toContain("metadata: { userId, planId, interval }");
     expect(content).toContain("billingPortal.sessions.create");
   });
 

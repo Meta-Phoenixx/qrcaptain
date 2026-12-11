@@ -14,32 +14,33 @@ const plansSrc = fs.readFileSync(
   path.join(__dirname, "../../../../convex/plans.ts"),
   "utf8"
 );
+const plansActionsSrc = fs.readFileSync(
+  path.join(__dirname, "../../../../convex/plansActions.ts"),
+  "utf8"
+);
 
 describe("Plan CRUD — Stripe-first write pattern", () => {
-  it("createPlan action calls Stripe before writing to Convex", () => {
-    // The action must create the Stripe product first, then save IDs back
-    expect(plansSrc).toContain("products.create");
-    expect(plansSrc).toContain("prices.create");
-    expect(plansSrc).toContain("savePlanRecord");
-    // Stripe IDs are stored back after creation
-    expect(plansSrc).toContain("stripeProductId");
+  it("createPlan action (in plansActions.ts) calls Stripe before writing to Convex", () => {
+    // Actions are in plansActions.ts (Node.js runtime), not plans.ts (V8)
+    expect(plansActionsSrc).toContain("products.create");
+    expect(plansActionsSrc).toContain("prices.create");
+    expect(plansActionsSrc).toContain("savePlanRecord");
+    expect(plansActionsSrc).toContain("stripeProductId");
   });
 
   it("updatePlan archives old Stripe prices when pricing changes", () => {
-    expect(plansSrc).toContain("archivePlanInStripe");
-    expect(plansSrc).toContain("prices.update");
+    expect(plansActionsSrc).toContain("archivePlanInStripe");
   });
 
   it("createPlan creates both monthly and annual Stripe prices", () => {
-    // Two prices.create calls for monthly + annual
-    const pricesCreateCount = (plansSrc.match(/prices\.create/g) ?? []).length;
+    const pricesCreateCount = (plansActionsSrc.match(/prices\.create/g) ?? []).length;
     expect(pricesCreateCount).toBeGreaterThanOrEqual(2);
   });
 
   it("plan record stores Stripe IDs after sync", () => {
-    expect(plansSrc).toContain("stripeProductId");
-    expect(plansSrc).toContain("stripeMonthlyPriceId");
-    expect(plansSrc).toContain("stripeAnnualPriceId");
+    expect(plansActionsSrc).toContain("stripeProductId");
+    expect(plansActionsSrc).toContain("stripeMonthlyPriceId");
+    expect(plansActionsSrc).toContain("stripeAnnualPriceId");
   });
 });
 

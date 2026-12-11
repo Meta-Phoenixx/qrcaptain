@@ -10,12 +10,13 @@ import * as path from "path";
 
 const convexRoot = path.join(__dirname, "../../../../convex");
 
+// Actions are split into *Actions.ts files (Node.js runtime)
 const connectSrc = fs.readFileSync(
-  path.join(convexRoot, "stripeConnect.ts"),
+  path.join(convexRoot, "stripeConnectActions.ts"),
   "utf8"
 );
 const subscriptionsSrc = fs.readFileSync(
-  path.join(convexRoot, "subscriptions.ts"),
+  path.join(convexRoot, "subscriptionsActions.ts"),
   "utf8"
 );
 

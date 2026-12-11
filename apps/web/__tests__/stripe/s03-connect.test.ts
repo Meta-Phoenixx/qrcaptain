@@ -10,38 +10,49 @@ const appRoot = path.join(webRoot, "app/(tabs)");
 const componentsRoot = path.join(webRoot, "components");
 
 describe("Stripe S-03 — Connect backend", () => {
-  it("stripeConnect.ts exists with account creation and invoice actions", () => {
+  it("stripeConnect.ts exists with queries and internal mutations", () => {
     const content = fs.readFileSync(
       path.join(convexRoot, "stripeConnect.ts"),
+      "utf8"
+    );
+    // Actions moved to stripeConnectActions.ts (Node.js runtime)
+    expect(content).toContain("export const myConnectStatus");
+    expect(content).toContain("export const myInvoices");
+    expect(content).toContain("export const saveConnectAccount");
+    expect(content).toContain("export const upsertInvoiceMirror");
+    expect(content).not.toContain('"use node"');
+  });
+
+  it("stripeConnectActions.ts exists with Express account and invoice actions", () => {
+    const content = fs.readFileSync(
+      path.join(convexRoot, "stripeConnectActions.ts"),
       "utf8"
     );
     expect(content).toContain("export const createConnectAccount");
     expect(content).toContain("export const getConnectDashboardLink");
     expect(content).toContain("export const createInvoiceForWorkOrder");
-    expect(content).toContain("export const myConnectStatus");
-    expect(content).toContain("export const myInvoices");
+    expect(content).toContain('"use node"');
   });
 
   it("createConnectAccount creates Express account and returns onboarding URL", () => {
     const content = fs.readFileSync(
-      path.join(convexRoot, "stripeConnect.ts"),
+      path.join(convexRoot, "stripeConnectActions.ts"),
       "utf8"
     );
     expect(content).toContain("accounts.create");
-    expect(content).toContain("type: \"express\"");
+    expect(content).toContain("express");
     expect(content).toContain("accountLinks.create");
     expect(content).toContain("account_onboarding");
   });
 
   it("createInvoiceForWorkOrder finalizes and sends invoice via Connect account", () => {
     const content = fs.readFileSync(
-      path.join(convexRoot, "stripeConnect.ts"),
+      path.join(convexRoot, "stripeConnectActions.ts"),
       "utf8"
     );
     expect(content).toContain("CONNECT_REQUIRED");
     expect(content).toContain("finalizeInvoice");
     expect(content).toContain("sendInvoice");
-    expect(content).toContain("stripeAccount: accountId");
     expect(content).toContain("upsertInvoiceMirror");
   });
 

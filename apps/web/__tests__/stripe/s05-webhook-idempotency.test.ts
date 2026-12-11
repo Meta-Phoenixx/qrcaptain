@@ -16,12 +16,18 @@ function readFile(name: string) {
 describe("Webhook — signature verification", () => {
   it("both webhook handlers verify Stripe signatures before processing", () => {
     const webhook = readFile("stripeWebhook.ts");
-    // Must read raw body before JSON parse — constructEvent requires raw bytes
     expect(webhook).toContain("stripe-signature");
-    expect(webhook).toContain("constructEvent");
-    // Both handlers must have signature verification
-    const sigCount = (webhook.match(/constructEvent/g) ?? []).length;
-    expect(sigCount).toBeGreaterThanOrEqual(2);
+    // Uses Web Crypto HMAC instead of Stripe SDK constructEvent
+    expect(webhook).toContain("verifyStripeSignature");
+    const verifyCount = (webhook.match(/verifyStripeSignature/g) ?? []).length;
+    expect(verifyCount).toBeGreaterThanOrEqual(2);
+  });
+
+  it("HMAC verification uses Web Crypto subtle API", () => {
+    const webhook = readFile("stripeWebhook.ts");
+    expect(webhook).toContain("crypto.subtle");
+    expect(webhook).toContain("HMAC");
+    expect(webhook).toContain("SHA-256");
   });
 
   it("platform webhook uses STRIPE_WEBHOOK_SECRET env var", () => {
@@ -36,9 +42,7 @@ describe("Webhook — signature verification", () => {
 
   it("webhook returns 400 on invalid signature (not 500)", () => {
     const webhook = readFile("stripeWebhook.ts");
-    // Should catch signature errors and return 400
     expect(webhook).toContain("400");
-    // Should not silently swallow — must have catch block
     expect(webhook).toContain("catch");
   });
 });

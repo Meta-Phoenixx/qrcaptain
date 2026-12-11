@@ -51,21 +51,28 @@ describe("Stripe — plans schema", () => {
 });
 
 describe("Stripe — backend files", () => {
-  it("plans.ts exists with createPlan and updatePlan actions", () => {
+  it("plans.ts exists with queries and mutations", () => {
     const content = fs.readFileSync(path.join(convexRoot, "plans.ts"), "utf8");
-    expect(content).toContain("export const createPlan");
-    expect(content).toContain("export const updatePlan");
     expect(content).toContain("export const listPlans");
     expect(content).toContain("export const togglePlanActive");
     expect(content).toContain("export const reassignAndDeletePlan");
   });
 
-  it("stripeWebhook.ts exports two HTTP action handlers", () => {
+  it("plansActions.ts exists with createPlan and updatePlan Node.js actions", () => {
+    const content = fs.readFileSync(path.join(convexRoot, "plansActions.ts"), "utf8");
+    expect(content).toContain("export const createPlan");
+    expect(content).toContain("export const updatePlan");
+    expect(content).toContain('"use node"');
+  });
+
+  it("stripeWebhook.ts exports two HTTP action handlers with HMAC verification", () => {
     const content = fs.readFileSync(path.join(convexRoot, "stripeWebhook.ts"), "utf8");
     expect(content).toContain("export const stripeWebhook");
     expect(content).toContain("export const stripeConnectWebhook");
     expect(content).toContain("stripe-signature");
-    expect(content).toContain("constructEvent");
+    // Uses Web Crypto HMAC instead of Stripe SDK constructEvent
+    expect(content).toContain("verifyStripeSignature");
+    expect(content).toContain("HMAC");
   });
 
   it("stripeWebhookInternal.ts has idempotency check", () => {
