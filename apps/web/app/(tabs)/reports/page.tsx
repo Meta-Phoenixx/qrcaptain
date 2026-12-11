@@ -5,6 +5,7 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../../../convex/_generated/api";
 import { Id } from "../../../../../convex/_generated/dataModel";
 import { AppSideNav } from "@/components/app-side-nav";
+import { FleetPhase6Tooltip } from "@/components/onboarding/phases/FleetManagerPhases";
 
 function timeAgo(ts: number) {
   const diff = Date.now() - ts;
@@ -33,6 +34,7 @@ export default function ReportsPage() {
   const resolveReport = useMutation(api.captains.resolveTripReport);
 
   return (
+    <FleetPhase6Tooltip>
     <div className="flex min-h-screen bg-[#0f1929]">
       <AppSideNav />
 
@@ -117,5 +119,6 @@ export default function ReportsPage() {
         </div>
       </main>
     </div>
+    </FleetPhase6Tooltip>
   );
 }

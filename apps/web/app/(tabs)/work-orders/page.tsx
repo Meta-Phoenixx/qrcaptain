@@ -6,7 +6,7 @@ import { api } from "../../../../../convex/_generated/api";
 import { Id } from "../../../../../convex/_generated/dataModel";
 import { AppSideNav } from "@/components/app-side-nav";
 import { WorkOrderEditor } from "@/components/work-order-editor";
-import { MechanicPhase3Tooltip } from "@/components/onboarding/phases/MechanicPhases";
+import { MechanicPhase3Tooltip, MechanicPhase4Tooltip, MechanicPhase5Tooltip } from "@/components/onboarding/phases/MechanicPhases";
 import { FleetPhase5Tooltip } from "@/components/onboarding/phases/FleetManagerPhases";
 
 const STATUS_CONFIG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
@@ -56,6 +56,8 @@ export default function WorkOrdersPage() {
 
   return (
     <MechanicPhase3Tooltip>
+    <MechanicPhase4Tooltip>
+    <MechanicPhase5Tooltip>
     <FleetPhase5Tooltip>
     <div className="flex min-h-screen bg-[#0f1929]">
       <AppSideNav />
@@ -145,6 +147,8 @@ export default function WorkOrdersPage() {
       )}
     </div>
     </FleetPhase5Tooltip>
+    </MechanicPhase5Tooltip>
+    </MechanicPhase4Tooltip>
     </MechanicPhase3Tooltip>
   );
 }

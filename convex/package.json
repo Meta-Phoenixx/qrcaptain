@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "deploy": "echo '\\n❌ ERROR: Do not run convex deploy from this directory.\\n   Run from the repo root: pnpm deploy:convex\\n' && exit 1"
+    "deploy": "echo '\\n\u274c ERROR: Do not run convex deploy from this directory.\\n   Run from the repo root: pnpm deploy:convex\\n' && exit 1"
   },
   "dependencies": {
     "@convex-dev/auth": "^0.0.71",
     "@convex-dev/ratelimiter": "^0.1.7",
-    "convex": "^1.17.0",
+    "jose": "^5.1.3",
+    "oauth4webapi": "^2.4.0",
+    "oslo": "^1.2.1",
     "stripe": "^17.4.0"
   }
 }

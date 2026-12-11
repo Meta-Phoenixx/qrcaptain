@@ -15,6 +15,7 @@ import { WorkOrderRequestForm } from "@/components/work-order-request-form";
 import { GlassButton, GlassBadge, GlassInput, GlassSelect } from "@/components/ui/glass";
 import { VesselOnboarding } from "@/components/vessel-onboarding";
 import { VesselDocuments } from "@/components/vessel-documents";
+import { OwnerPhase2Tooltip } from "@/components/onboarding/phases/OwnerPhases";
 
 const a = api as any;
 
@@ -474,6 +475,7 @@ export default function VesselDetailPage() {
   }
 
   return (
+    <OwnerPhase2Tooltip>
     <>
       <div className="flex min-h-screen bg-[#0f1929]">
         <AppSideNav />
@@ -750,5 +752,6 @@ export default function VesselDetailPage() {
         />
       )}
     </>
+    </OwnerPhase2Tooltip>
   );
 }

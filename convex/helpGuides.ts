@@ -18,7 +18,9 @@ const guideCategoryValidator = v.union(
 const targetRoleValidator = v.union(
   v.literal("owner"),
   v.literal("mechanic"),
-  v.literal("admin")
+  v.literal("admin"),
+  v.literal("fleet_manager"),
+  v.literal("captain")
 );
 
 // Book validator
@@ -403,8 +405,8 @@ type GuideInput = {
   summary: string;
   content: string;
   category: "getting_started" | "vessels" | "work_orders" | "mechanics" | "equipment" | "billing" | "troubleshooting";
-  targetRoles: ("owner" | "mechanic" | "admin")[];
-  book: "owner" | "mechanic";
+  targetRoles: ("owner" | "mechanic" | "admin" | "fleet_manager" | "captain")[];
+  book: "owner" | "mechanic" | "fleet_manager";
   sortOrder: number;
   isPlaceholder: boolean;
 };

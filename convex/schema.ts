@@ -735,7 +735,8 @@ export default defineSchema({
     )),
     book: v.optional(v.union(
       v.literal("owner"),
-      v.literal("mechanic")
+      v.literal("mechanic"),
+      v.literal("fleet_manager")
     )),
     sortOrder: v.number(),
     isActive: v.boolean(),
