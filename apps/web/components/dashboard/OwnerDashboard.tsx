@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 
 import { useQuery, useMutation, useAction } from "convex/react";

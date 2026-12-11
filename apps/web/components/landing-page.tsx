@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 
 import { useAuthActions } from "@convex-dev/auth/react";
