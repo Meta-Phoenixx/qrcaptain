@@ -786,7 +786,6 @@ export const getOnboardingStatus = query({
       wasSkipped: user.onboardingSkippedAt !== undefined,
       currentPhase: user.onboardingPhase ?? 0,
       phasesCompleted,
-      hasPhaseCompleted: (phase: number) => phasesCompleted.includes(phase),
     };
   },
 });
