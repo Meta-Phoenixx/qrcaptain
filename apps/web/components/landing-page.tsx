@@ -28,8 +28,6 @@ import { ServiceReminders, ServiceReminderBadge } from "./service-reminders";
 import { FeaturedMechanics, FeaturedMechanicsBadge } from "./featured-mechanics";
 import { NotificationBell, NotificationsPanel } from "./notifications";
 import { MechanicSpotlight } from "./mechanic-spotlight";
-import { MechanicProfile } from "./mechanic-profile";
-import { OwnerProfile } from "./owner-profile";
 import { AppSideNav } from "./app-side-nav";
 
 // ============================================
@@ -642,8 +640,6 @@ export function LandingPage() {
   const user = useQuery(api.users.currentUser);
   const profilePhotoUrl = useQuery(api.storage.getUserProfilePhotoUrl, {});
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
-
   const { mode, toggleTheme } = useTheme();
 
   if (!user) {
@@ -670,7 +666,7 @@ export function LandingPage() {
   };
 
   const handleProfileClick = () => {
-    setShowProfile(true);
+    router.push("/profile");
   };
 
   // Mechanic home renders inside AppSideNav layout (no top header)
@@ -682,12 +678,9 @@ export function LandingPage() {
           <MechanicLandingPage
             user={user}
             onViewDashboard={handleViewDashboard}
-            onUpdateAvailability={() => setShowProfile(true)}
+            onUpdateAvailability={() => router.push("/profile")}
           />
         </main>
-        {showProfile && (
-          <MechanicProfile onClose={() => setShowProfile(false)} />
-        )}
       </div>
     );
   }
@@ -782,7 +775,7 @@ export function LandingPage() {
             <MechanicLandingPage
               user={user}
               onViewDashboard={handleViewDashboard}
-              onUpdateAvailability={() => setShowProfile(true)}
+              onUpdateAvailability={() => router.push("/profile")}
             />
           </div>
         )}
@@ -803,13 +796,6 @@ export function LandingPage() {
         </div>
       </footer>
 
-      {/* Profile Modal - Role-specific */}
-      {showProfile && (user.role === "owner" || user.role === "fleet_manager") && (
-        <OwnerProfile onClose={() => setShowProfile(false)} />
-      )}
-      {showProfile && user.role === "mechanic" && (
-        <MechanicProfile onClose={() => setShowProfile(false)} />
-      )}
     </div>
   );
 }

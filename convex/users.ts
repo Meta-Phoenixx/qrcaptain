@@ -760,6 +760,18 @@ export const restartOnboarding = mutation({
   },
 });
 
+export const setOnboardingCompleted = mutation({
+  args: { completed: v.boolean() },
+  handler: async (ctx, args) => {
+    const user = await getAuthenticatedUser(ctx);
+    if (!user) throw new Error("Not authenticated");
+    await ctx.db.patch(user._id, {
+      onboardingCompleted: args.completed,
+      ...(args.completed ? { onboardingCompletedAt: Date.now() } : {}),
+    });
+  },
+});
+
 export const getOnboardingStatus = query({
   args: {},
   handler: async (ctx) => {
